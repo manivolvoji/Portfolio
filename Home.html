@@ -1,83 +1,89 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Manikanta Portfolio</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manikanta Portfolio</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- HERO SECTION -->
-<header class="hero">
-    <div class="container">
-        <h1>Hi, I'm <span>Volvoji Manikanta</span></h1>
-        <h2>Full Stack Developer (.NET | Angular | SQL)</h2>
-        <p>Building scalable web applications & data-driven solutions</p>
-        <a href="#projects" class="btn">View Projects</a>
-        <a href="#" class="btn outline">Download Resume</a>
+<!-- NAVBAR -->
+<nav>
+  <h2>Manikanta</h2>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Hi, I'm <span>Manikanta</span></h1>
+    <h2>.NET Full Stack Developer</h2>
+    <p>Building scalable applications with ASP.NET, Angular & SQL Server</p>
+    <div class="buttons">
+      <a href="#projects" class="btn">View Work</a>
+      <a href="#" class="btn-outline">Resume</a>
     </div>
-</header>
+  </div>
+</section>
 
 <!-- ABOUT -->
-<section class="about">
-    <div class="container">
-        <h2>About Me</h2>
-        <p>
-            I am a .NET Developer with 2.7 years of experience in ASP.NET, MVC, Angular, and SQL Server.
-            I specialize in bulk data handling, report generation, and scalable backend systems.
-        </p>
-    </div>
+<section id="about" class="glass">
+  <h2>About Me</h2>
+  <p>
+    2.7+ years of experience in developing enterprise applications using ASP.NET,
+    MVC, Angular, and SQL Server. Skilled in bulk data processing and dynamic reporting systems.
+  </p>
 </section>
 
 <!-- SKILLS -->
-<section class="skills">
-    <div class="container">
-        <h2>Skills</h2>
-        <div class="grid">
-            <div class="card">Angular</div>
-            <div class="card">HTML & CSS</div>
-            <div class="card">ASP.NET</div>
-            <div class="card">.NET Core</div>
-            <div class="card">SQL Server</div>
-            <div class="card">Stored Procedures</div>
-        </div>
-    </div>
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="cards">
+    <div class="card">ASP.NET</div>
+    <div class="card">.NET Core</div>
+    <div class="card">Angular</div>
+    <div class="card">SQL Server</div>
+    <div class="card">HTML & CSS</div>
+    <div class="card">Bootstrap</div>
+  </div>
 </section>
 
 <!-- PROJECTS -->
-<section id="projects" class="projects">
-    <div class="container">
-        <h2>Projects</h2>
+<section id="projects">
+  <h2>Projects</h2>
 
-        <div class="project-card">
-            <h3>Bulk Data Transfer System</h3>
-            <p>Dynamic data transfer using TVP and stored procedures with duplicate handling.</p>
-        </div>
+  <div class="project">
+    <h3>Bulk Data Transfer System</h3>
+    <p>High-performance data migration using TVP and stored procedures.</p>
+  </div>
 
-        <div class="project-card">
-            <h3>Finance Report Generator</h3>
-            <p>Generated Excel reports like Trial Balance, P&L using EPPlus.</p>
-        </div>
+  <div class="project">
+    <h3>Finance Report Generator</h3>
+    <p>Automated Excel reports with EPPlus (Trial Balance, P&L).</p>
+  </div>
 
-        <div class="project-card">
-            <h3>Farmer Management System</h3>
-            <p>Web app for managing farmer and family data using ASP.NET Web Forms.</p>
-        </div>
+  <div class="project">
+    <h3>Farmer Management System</h3>
+    <p>Dynamic data entry system using ASP.NET Web Forms.</p>
+  </div>
 
-    </div>
 </section>
 
 <!-- CONTACT -->
-<section class="contact">
-    <div class="container">
-        <h2>Contact</h2>
-        <p>Email: manivolvoji@gmail.com</p>
-        <p>Phone: 8096094718</p>
-    </div>
+<section id="contact" class="glass">
+  <h2>Contact</h2>
+  <p>Email: manivolvoji@gmail.com</p>
+  <p>Phone: 8096094718</p>
 </section>
 
 <footer>
-    <p>© 2026 Manikanta Portfolio</p>
+  <p>© 2026 Manikanta</p>
 </footer>
 
 </body>
