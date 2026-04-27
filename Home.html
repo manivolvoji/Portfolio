@@ -4,87 +4,106 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Manikanta Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="page-shell">
+<div class="bg-orb orb-one"></div>
+<div class="bg-orb orb-two"></div>
+<div class="bg-grid"></div>
 
 <!-- NAVBAR -->
 <nav>
-  <h2>Manikanta</h2>
+  <h2><a href="Home.html">Manikanta</a></h2>
   <ul>
-    <li><a href="#about">About</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#projects">Projects</a></li>
+    <li><a href="Home.html">Home</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="skills.html">Skills</a></li>
+    <li><a href="education.html">Education</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
 </nav>
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-content">
-    <h1>Hi, I'm <span>Manikanta</span></h1>
-    <h2>.NET Full Stack Developer</h2>
-    <p>Building scalable applications with ASP.NET, Angular & SQL Server</p>
-    <div class="buttons">
-      <a href="#projects" class="btn">View Work</a>
-      <a href="#" class="btn-outline">Resume</a>
+  <div class="hero-layout">
+    <div class="hero-content hero-copy">
+      <span class="eyebrow">Available for .NET Full Stack Opportunities</span>
+      <h1>Hi, I'm <span>Manikanta</span></h1>
+      <h2>.NET Full Stack Developer</h2>
+      <p>Building scalable applications with ASP.NET, Angular & SQL Server</p>
+      <div class="buttons">
+        <a href="projects.html" class="btn">View Projects</a>
+        <a href="skills.html" class="btn-outline">View Skills</a>
+        <a href="education.html" class="btn-ghost">Education</a>
+      </div>
+      <div class="hero-metrics">
+        <div class="metric-card">
+          <strong>2.7+</strong>
+          <span>Years Experience</span>
+        </div>
+        <div class="metric-card">
+          <strong>ASP.NET</strong>
+          <span>Enterprise Apps</span>
+        </div>
+        <div class="metric-card">
+          <strong>Angular</strong>
+          <span>Modern Frontends</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-photo-wrap">
+      <div class="hero-photo-frame">
+        <img src="Screenshot 2026-04-23 072000.png" alt="Manikanta profile photo" class="hero-photo">
+      </div>
     </div>
   </div>
 </section>
 
 <!-- ABOUT -->
-<section id="about" class="glass">
-  <h2>About Me</h2>
-  <p>
-    2.7+ years of experience in developing enterprise applications using ASP.NET,
-    MVC, Angular, and SQL Server. Skilled in bulk data processing and dynamic reporting systems.
-  </p>
-</section>
-
-<!-- SKILLS -->
-<section id="skills">
-  <h2>Skills</h2>
-  <div class="cards">
-    <div class="card">ASP.NET</div>
-    <div class="card">.NET Core</div>
-    <div class="card">Angular</div>
-    <div class="card">SQL Server</div>
-    <div class="card">HTML & CSS</div>
-    <div class="card">Bootstrap</div>
+<section id="about" class="glass section-card">
+  <div class="section-heading">
+    <span class="section-kicker">Profile</span>
+    <h2>About Me</h2>
   </div>
-</section>
-
-<!-- PROJECTS -->
-<section id="projects">
-  <h2>Projects</h2>
-
-  <div class="project">
-    <h3>Bulk Data Transfer System</h3>
-    <p>High-performance data migration using TVP and stored procedures.</p>
+  <div class="info-grid">
+    <div class="info-panel">
+      <p>
+        2.7+ years of experience in developing enterprise applications using ASP.NET,
+        MVC, Angular, and SQL Server. Skilled in bulk data processing and dynamic reporting systems.
+      </p>
+    </div>
+    <div class="info-panel accent-panel">
+      <h3>What I Focus On</h3>
+      <p>Clean backend architecture, dynamic reporting systems, and practical user experiences for business applications.</p>
+    </div>
   </div>
-
-  <div class="project">
-    <h3>Finance Report Generator</h3>
-    <p>Automated Excel reports with EPPlus (Trial Balance, P&L).</p>
-  </div>
-
-  <div class="project">
-    <h3>Farmer Management System</h3>
-    <p>Dynamic data entry system using ASP.NET Web Forms.</p>
-  </div>
-
 </section>
 
 <!-- CONTACT -->
-<section id="contact" class="glass">
-  <h2>Contact</h2>
-  <p>Email: manivolvoji@gmail.com</p>
-  <p>Phone: 8096094718</p>
+<section id="contact" class="glass section-card">
+  <div class="section-heading">
+    <span class="section-kicker">Get In Touch</span>
+    <h2>Contact</h2>
+  </div>
+  <div class="contact-strip">
+    <div class="contact-chip">
+      <span>Email</span>
+      <strong>manivolvoji@gmail.com</strong>
+    </div>
+    <div class="contact-chip">
+      <span>Phone</span>
+      <strong>8096094718</strong>
+    </div>
+  </div>
 </section>
 
 <footer>
-  <p>© 2026 Manikanta</p>
+  <p>&copy; 2026 Manikanta</p>
 </footer>
-
+</div>
 </body>
 </html>

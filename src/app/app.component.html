@@ -1,0 +1,78 @@
+@if (currentUrl$ | async; as currentUrl) {
+  @if (currentUrl === '/login') {
+    <router-outlet></router-outlet>
+  } @else {
+    <div class="page-shell">
+      <div class="bg-orb orb-one"></div>
+      <div class="bg-orb orb-two"></div>
+      <div class="bg-grid"></div>
+
+      <nav>
+        <h2>
+          <a routerLink="/home" class="brand-link">
+            <img src="assets/profile.png" alt="Manikanta profile" class="brand-avatar">
+            <span>Manikanta</span>
+          </a>
+        </h2>
+        <div class="nav-actions">
+          <ul>
+            <li><a appCursorBorder routerLink="/home" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">Home</a></li>
+            <li><a appCursorBorder routerLink="/projects" routerLinkActive="active-link">Projects</a></li>
+            <li><a appCursorBorder routerLink="/skills" routerLinkActive="active-link">Skills</a></li>
+            <li><a appCursorBorder routerLink="/education" routerLinkActive="active-link">Education</a></li>
+            <li><a appCursorBorder routerLink="/home" fragment="contact">Contact</a></li>
+          </ul>
+
+          <div class="theme-switcher">
+            <button appCursorBorder type="button" class="theme-toggle" (click)="toggleThemeMenu()">
+              <span class="theme-toggle-label">Theme</span>
+              <span class="theme-toggle-value">{{ activeTheme() | titlecase }}</span>
+            </button>
+
+            @if (isThemeMenuOpen()) {
+              <div class="theme-panel">
+                <div class="theme-panel-section">
+                  <p class="theme-panel-title">Color Themes</p>
+                  <div class="theme-grid">
+                    @for (theme of themes; track theme.id) {
+                      <button
+                        type="button"
+                        class="theme-chip"
+                        [class.selected]="activeTheme() === theme.id"
+                        (click)="selectTheme(theme.id)">
+                        <span class="theme-swatch" [style.background]="theme.preview"></span>
+                        <span>{{ theme.label }}</span>
+                      </button>
+                    }
+                  </div>
+                </div>
+
+                <div class="theme-panel-section">
+                  <p class="theme-panel-title">Design Styles</p>
+                  <div class="design-list">
+                    @for (design of designs; track design.id) {
+                      <button
+                        type="button"
+                        class="design-chip"
+                        [class.selected]="activeDesign() === design.id"
+                        (click)="selectDesign(design.id)">
+                        <strong>{{ design.label }}</strong>
+                        <span>{{ design.description }}</span>
+                      </button>
+                    }
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      </nav>
+
+      <router-outlet></router-outlet>
+
+      <footer>
+        <p>&copy; 2026 Manikanta</p>
+      </footer>
+    </div>
+  }
+}

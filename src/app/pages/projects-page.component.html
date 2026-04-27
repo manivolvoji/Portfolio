@@ -1,0 +1,18 @@
+<section class="page-banner">
+  <div class="hero-content">
+    <span class="eyebrow">Case Studies</span>
+    <h1>My <span>Projects</span></h1>
+    <p>Solutions focused on enterprise workflows, automation, and reliable full stack development.</p>
+  </div>
+</section>
+
+<section class="page-section">
+  @for (project of projects; track project.slug) {
+    <a appCursorBorder class="project feature-card project-link" [ngClass]="project.slug" [routerLink]="['/projects', project.slug]">
+      <span class="card-tag">{{ project.category }}</span>
+      <h3>{{ project.title }}</h3>
+      <p>{{ project.summary }}</p>
+      <span class="project-cta">View full details</span>
+    </a>
+  }
+</section>

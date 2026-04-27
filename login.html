@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login | Manikanta</title>
+  <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+
+<div class="wrapper">
+  <div class="login-box">
+    <form id="loginForm">
+      <h2>Login</h2>
+      <p class="login-subtitle">Use the demo credentials below to preview the static login flow.</p>
+
+      <div class="demo-details">
+        <p><strong>Demo Email:</strong> demo@manikanta.dev</p>
+        <p><strong>Demo Password:</strong> Password@123</p>
+      </div>
+
+      <div class="input-box">
+        <span class="icon">
+          <ion-icon name="mail"></ion-icon>
+        </span>
+        <input id="email" type="email" required>
+        <label>Email</label>
+      </div>
+
+      <div class="input-box">
+        <span class="icon">
+          <ion-icon name="lock-closed"></ion-icon>
+        </span>
+        <input id="password" type="password" required>
+        <label>Password</label>
+      </div>
+
+      <div class="remember-forgot">
+        <label><input id="rememberMe" type="checkbox"> Remember me</label>
+        <a href="#" id="forgotLink">Forgot?</a>
+      </div>
+
+      <button type="submit" id="loginButton">Login</button>
+
+      <p id="loginMessage" class="login-message" aria-live="polite"></p>
+
+      <div class="register-link">
+        <p>Don't have an account? <a href="#" id="registerLink">Register</a></p>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+<!-- Ionicons -->
+<script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+<script>
+  const staticCredentials = {
+    email: 'demo@manikanta.dev',
+    password: 'Password@123'
+  };
+
+  const form = document.getElementById('loginForm');
+  const emailInput = document.getElementById('email');
+  const passwordInput = document.getElementById('password');
+  const rememberMeInput = document.getElementById('rememberMe');
+  const loginButton = document.getElementById('loginButton');
+  const message = document.getElementById('loginMessage');
+  const forgotLink = document.getElementById('forgotLink');
+  const registerLink = document.getElementById('registerLink');
+
+  const storedEmail = localStorage.getItem('savedLoginEmail');
+  if (storedEmail) {
+    emailInput.value = storedEmail;
+    rememberMeInput.checked = true;
+  }
+
+  function setMessage(text, type) {
+    message.textContent = text;
+    message.className = 'login-message ' + type;
+  }
+
+  forgotLink.addEventListener('click', function (event) {
+    event.preventDefault();
+    setMessage('Password reset is not connected in this static demo. Use the demo password to continue.', 'info');
+  });
+
+  registerLink.addEventListener('click', function (event) {
+    event.preventDefault();
+    setMessage('Registration is a placeholder in this static version. Login with the demo account to enter the portfolio.', 'info');
+  });
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+
+    const email = emailInput.value.trim();
+    const password = passwordInput.value.trim();
+
+    if (!email || !password) {
+      setMessage('Enter both email and password.', 'error');
+      return;
+    }
+
+    if (email !== staticCredentials.email || password !== staticCredentials.password) {
+      setMessage('Invalid login. Please use the demo credentials shown above.', 'error');
+      return;
+    }
+
+    loginButton.disabled = true;
+    setMessage('Login successful. Redirecting to the portfolio...', 'success');
+
+    if (rememberMeInput.checked) {
+      localStorage.setItem('savedLoginEmail', email);
+    } else {
+      localStorage.removeItem('savedLoginEmail');
+    }
+
+    localStorage.setItem('isStaticLoggedIn', 'true');
+
+    setTimeout(function () {
+      window.location.href = 'Home.html';
+    }, 1200);
+  });
+</script>
+
+</body>
+</html>

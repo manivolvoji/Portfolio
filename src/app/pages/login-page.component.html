@@ -1,0 +1,44 @@
+<div class="login-shell">
+  <div class="login-backdrop"></div>
+  <section class="login-panel">
+    <div class="login-copy">
+      <span class="login-badge">Angular Portfolio Access</span>
+      <h1>Welcome back</h1>
+      <p>Use the demo login below to enter Manikanta's Angular portfolio experience.</p>
+      <div class="demo-details">
+        <p><strong>Demo Email:</strong> {{ demoEmail }}</p>
+        <p><strong>Demo Password:</strong> {{ demoPassword }}</p>
+      </div>
+    </div>
+
+    <form class="login-form" (ngSubmit)="submit()">
+      <label class="field">
+        <span>Email</span>
+        <input type="email" name="email" [(ngModel)]="email" placeholder="Enter your email" required>
+      </label>
+
+      <label class="field">
+        <span>Password</span>
+        <input type="password" name="password" [(ngModel)]="password" placeholder="Enter your password" required>
+      </label>
+
+      <div class="remember-row">
+        <label class="remember-me">
+          <input type="checkbox" name="rememberMe" [(ngModel)]="rememberMe">
+          <span>Remember me</span>
+        </label>
+        <button type="button" class="text-link" (click)="showInfo('Password reset is not connected in this Angular demo. Use the demo password to continue.')">Forgot?</button>
+      </div>
+
+      <button class="submit-btn" type="submit" [disabled]="isSubmitting">Login</button>
+      <p class="login-message" [class.info]="messageType === 'info'" [class.success]="messageType === 'success'" [class.error]="messageType === 'error'">
+        {{ message }}
+      </p>
+
+      <p class="register-text">
+        Don't have an account?
+        <button type="button" class="text-link" (click)="showInfo('Registration is a placeholder in this Angular version. Login with the demo account to continue.')">Register</button>
+      </p>
+    </form>
+  </section>
+</div>

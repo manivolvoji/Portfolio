@@ -1,0 +1,74 @@
+@if (project(); as currentProject) {
+  <section class="page-banner">
+    <div class="hero-content">
+      <span class="eyebrow">{{ currentProject.category }}</span>
+      <h1>{{ currentProject.title }}</h1>
+      <p>{{ currentProject.summary }}</p>
+    </div>
+  </section>
+
+  <section class="page-section detail-grid">
+    <article appCursorBorder class="detail-card feature-card">
+      <span class="section-kicker">Overview</span>
+      <h2>Project Overview</h2>
+      <p>{{ currentProject.overview }}</p>
+
+      <div class="detail-block">
+        <h3>My Role</h3>
+        <p>{{ currentProject.role }}</p>
+      </div>
+
+      <div class="detail-block">
+        <h3>Outcome</h3>
+        <p>{{ currentProject.outcome }}</p>
+      </div>
+    </article>
+
+    <aside class="detail-sidebar">
+      <div appCursorBorder class="detail-card feature-card">
+        <span class="section-kicker">Tech Stack</span>
+        <h3>Technologies</h3>
+        <div class="tech-list">
+          @for (tech of currentProject.technologies; track tech) {
+            <span class="tech-pill">{{ tech }}</span>
+          }
+        </div>
+      </div>
+
+      <div appCursorBorder class="detail-card feature-card">
+        <span class="section-kicker">Key Work</span>
+        <h3>Highlights</h3>
+        <ul class="detail-list">
+          @for (highlight of currentProject.highlights; track highlight) {
+            <li>{{ highlight }}</li>
+          }
+        </ul>
+      </div>
+
+      <div appCursorBorder class="detail-card feature-card">
+        <span class="section-kicker">Challenges</span>
+        <h3>What Was Solved</h3>
+        <ul class="detail-list">
+          @for (challenge of currentProject.challenges; track challenge) {
+            <li>{{ challenge }}</li>
+          }
+        </ul>
+      </div>
+    </aside>
+  </section>
+
+  <section class="page-section">
+    <a appCursorBorder routerLink="/projects" class="btn-outline back-link">Back To Projects</a>
+  </section>
+} @else {
+  <section class="page-banner">
+    <div class="hero-content">
+      <span class="eyebrow">Not Found</span>
+      <h1>Project details unavailable</h1>
+      <p>The requested project page could not be found.</p>
+      <div class="buttons">
+        <a appCursorBorder routerLink="/projects" class="btn-outline">Back To Projects</a>
+      </div>
+    </div>
+  </section>
+}
