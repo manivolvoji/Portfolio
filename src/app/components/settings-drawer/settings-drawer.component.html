@@ -1,0 +1,128 @@
+<div class="settings-overlay" [class.open]="open" (click)="close()"></div>
+
+<aside class="settings-drawer" [class.open]="open" [attr.aria-hidden]="!open">
+  <div class="settings-header">
+    <div>
+      <p class="settings-pill">{{ 'settings.previewBadge' | translate }}</p>
+      <h2>{{ 'settings.title' | translate }}</h2>
+      <p class="settings-subtitle">{{ 'settings.subtitle' | translate }}</p>
+    </div>
+
+    <button type="button" class="icon-btn" [attr.aria-label]="'settings.close' | translate" (click)="close()">
+      <span aria-hidden="true">×</span>
+    </button>
+  </div>
+
+  <div class="settings-body">
+    <section class="settings-section">
+      <div class="section-heading">
+        <h3>{{ 'settings.themeSection' | translate }}</h3>
+      </div>
+
+      <div class="theme-grid">
+        @for (theme of themes; track theme.id) {
+          <button
+            type="button"
+            class="theme-card"
+            [class.selected]="draft.theme === theme.id"
+            (click)="selectTheme(theme.id)">
+            <span class="theme-preview" [style.background]="theme.preview"></span>
+            <strong>{{ theme.label }}</strong>
+            <span>{{ theme.description }}</span>
+          </button>
+        }
+      </div>
+    </section>
+
+    <section class="settings-section">
+      <div class="section-heading">
+        <h3>{{ 'settings.customSection' | translate }}</h3>
+      </div>
+
+      <div class="color-grid">
+        <label class="field">
+          <span>{{ 'settings.primaryColor' | translate }}</span>
+          <div class="color-input-wrap">
+            <input type="color" [(ngModel)]="draft.primaryColor" (ngModelChange)="onColorChange()">
+            <input type="text" [(ngModel)]="draft.primaryColor" (ngModelChange)="onColorChange()">
+          </div>
+        </label>
+
+        <label class="field">
+          <span>{{ 'settings.accentColor' | translate }}</span>
+          <div class="color-input-wrap">
+            <input type="color" [(ngModel)]="draft.accentColor" (ngModelChange)="onColorChange()">
+            <input type="text" [(ngModel)]="draft.accentColor" (ngModelChange)="onColorChange()">
+          </div>
+        </label>
+      </div>
+    </section>
+
+    <section class="settings-section">
+      <div class="section-heading">
+        <h3>{{ 'settings.languageSection' | translate }}</h3>
+      </div>
+
+      <label class="field">
+        <span>{{ 'settings.languageLabel' | translate }}</span>
+        <select [(ngModel)]="draft.language" (ngModelChange)="onLanguageChange()">
+          <option value="en">{{ 'settings.english' | translate }}</option>
+          <option value="te">{{ 'settings.telugu' | translate }}</option>
+          <option value="hi">{{ 'settings.hindi' | translate }}</option>
+        </select>
+      </label>
+    </section>
+
+    <section class="settings-section">
+      <div class="section-heading">
+        <h3>{{ 'settings.layoutSection' | translate }}</h3>
+      </div>
+
+      <div class="option-group">
+        <span class="field-label">{{ 'settings.shapeLabel' | translate }}</span>
+        <div class="segmented-control">
+          <button type="button" [class.selected]="draft.shape === 'rounded'" (click)="onShapeChange('rounded')">
+            {{ 'settings.rounded' | translate }}
+          </button>
+          <button type="button" [class.selected]="draft.shape === 'sharp'" (click)="onShapeChange('sharp')">
+            {{ 'settings.sharp' | translate }}
+          </button>
+        </div>
+      </div>
+
+      <div class="option-group">
+        <span class="field-label">{{ 'settings.spacingLabel' | translate }}</span>
+        <div class="segmented-control">
+          <button type="button" [class.selected]="draft.spacing === 'compact'" (click)="onSpacingChange('compact')">
+            {{ 'settings.compact' | translate }}
+          </button>
+          <button type="button" [class.selected]="draft.spacing === 'spacious'" (click)="onSpacingChange('spacious')">
+            {{ 'settings.spacious' | translate }}
+          </button>
+        </div>
+      </div>
+
+      <label class="toggle-row">
+        <div>
+          <span class="field-label">{{ 'settings.animationsLabel' | translate }}</span>
+          <p>{{ 'settings.animationsHelp' | translate }}</p>
+        </div>
+        <button
+          type="button"
+          class="switch"
+          [class.enabled]="draft.animations"
+          (click)="draft.animations = !draft.animations; onAnimationsChange()">
+          <span></span>
+        </button>
+      </label>
+    </section>
+  </div>
+
+  <div class="settings-actions">
+    <button type="button" class="ghost-btn" (click)="reset()">{{ 'settings.reset' | translate }}</button>
+    <div class="action-group">
+      <button type="button" class="secondary-btn" (click)="close()">{{ 'settings.cancel' | translate }}</button>
+      <button type="button" class="primary-btn" (click)="apply()">{{ 'settings.apply' | translate }}</button>
+    </div>
+  </div>
+</aside>

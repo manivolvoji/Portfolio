@@ -1,16 +1,18 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-login-page',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TranslatePipe],
   templateUrl: './login-page.component.html',
   styleUrl: './login-page.component.css'
 })
 export class LoginPageComponent {
+  private readonly translate = inject(TranslateService);
   protected readonly demoEmail = 'demo@manikanta.dev';
   protected readonly demoPassword = 'Password@123';
 
@@ -23,8 +25,8 @@ export class LoginPageComponent {
 
   constructor(private readonly router: Router) {}
 
-  protected showInfo(message: string): void {
-    this.message = message;
+  protected showInfo(messageKey: string): void {
+    this.message = this.translate.instant(messageKey);
     this.messageType = 'info';
   }
 
@@ -33,19 +35,19 @@ export class LoginPageComponent {
     const password = this.password.trim();
 
     if (!email || !password) {
-      this.message = 'Enter both email and password.';
+      this.message = this.translate.instant('login.missingCredentials');
       this.messageType = 'error';
       return;
     }
 
     if (email !== this.demoEmail || password !== this.demoPassword) {
-      this.message = 'Invalid login. Please use the demo credentials shown above.';
+      this.message = this.translate.instant('login.invalidLogin');
       this.messageType = 'error';
       return;
     }
 
     this.isSubmitting = true;
-    this.message = 'Login successful. Redirecting to the portfolio...';
+    this.message = this.translate.instant('login.success');
     this.messageType = 'success';
 
     if (this.rememberMe) {

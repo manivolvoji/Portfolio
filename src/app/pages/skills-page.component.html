@@ -1,24 +1,15 @@
 <section class="page-banner">
   <div class="hero-content">
-    <span class="eyebrow">Tech Stack</span>
-    <h1>Technical <span>Skills</span></h1>
-    <p>A snapshot of the tools and technologies I use to build scalable applications.</p>
+    <span class="eyebrow">{{ 'skills.eyebrow' | translate }}</span>
+    <h1>{{ 'skills.title' | translate }} <span>{{ 'skills.titleAccent' | translate }}</span></h1>
+    <p>{{ 'skills.subtitle' | translate }}</p>
   </div>
 </section>
 
 <section class="page-section">
   <div class="cards">
-    <div appCursorBorder class="card skill-card"><span>Backend</span><strong>ASP.NET</strong></div>
-    <div appCursorBorder class="card skill-card"><span>Framework</span><strong>.NET Core</strong></div>
-    <div appCursorBorder class="card skill-card"><span>Language</span><strong>C#</strong></div>
-    <div appCursorBorder class="card skill-card"><span>Frontend</span><strong>Angular</strong></div>
-    <div appCursorBorder class="card skill-card"><span>Database</span><strong>SQL Server</strong></div>
-    <div appCursorBorder class="card skill-card"><span>Markup</span><strong>HTML</strong></div>
-    <div appCursorBorder class="card skill-card"><span>Styling</span><strong>CSS</strong></div>
-    <div appCursorBorder class="card skill-card"><span>Scripting</span><strong>JavaScript</strong></div>
-    <div appCursorBorder class="card skill-card"><span>UI</span><strong>Bootstrap</strong></div>
-    <div appCursorBorder class="card skill-card"><span>Pattern</span><strong>MVC</strong></div>
-    <div appCursorBorder class="card skill-card"><span>Database Logic</span><strong>Stored Procedures</strong></div>
-    <div appCursorBorder class="card skill-card"><span>Reports</span><strong>EPPlus</strong></div>
+    @for (skill of skillCards; track skill.label) {
+      <div appCursorBorder class="card skill-card"><span>{{ skill.categoryKey | translate }}</span><strong>{{ skill.label }}</strong></div>
+    }
   </div>
 </section>

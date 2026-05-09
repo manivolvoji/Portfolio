@@ -4652,6 +4652,7 @@ export {
   ConnectableObservable,
   Subject,
   BehaviorSubject,
+  ReplaySubject,
   AsyncAction,
   AsyncScheduler,
   EMPTY,
@@ -4779,4 +4780,4 @@ export {
   partition,
   race
 };
-//# sourceMappingURL=chunk-4QY3CLME.js.map
+//# sourceMappingURL=chunk-KT57LYJX.js.map

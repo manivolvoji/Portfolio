@@ -6,7 +6,7 @@
   <title>Manikanta Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700&family=Sora:wght@500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -18,40 +18,82 @@
 <!-- NAVBAR -->
 <nav>
   <h2><a href="Home.html">Manikanta</a></h2>
-  <ul>
-    <li><a href="Home.html">Home</a></li>
-    <li><a href="projects.html">Projects</a></li>
-    <li><a href="skills.html">Skills</a></li>
-    <li><a href="education.html">Education</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
+  <div class="nav-actions">
+    <ul>
+      <li><a href="Home.html" data-i18n="nav.home">Home</a></li>
+      <li><a href="projects.html" data-i18n="nav.projects">Projects</a></li>
+      <li><a href="skills.html" data-i18n="nav.skills">Skills</a></li>
+      <li><a href="education.html" data-i18n="nav.education">Education</a></li>
+      <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+    </ul>
+    <div class="settings-wrap">
+      <button class="settings-toggle" type="button" data-settings-toggle aria-expanded="false" aria-controls="site-settings" data-i18n="settings.button">
+        Settings
+      </button>
+      <div class="settings-panel" id="site-settings" data-settings-panel hidden>
+        <div class="settings-group">
+          <label for="theme-selector" data-i18n="settings.theme">Theme</label>
+          <select id="theme-selector" class="settings-select" data-theme-selector>
+            <option value="default" data-i18n="theme.default">Ocean</option>
+            <option value="slate" data-i18n="theme.slate">Slate</option>
+            <option value="ivory" data-i18n="theme.ivory">Ivory</option>
+          </select>
+        </div>
+        <div class="settings-group">
+          <span class="settings-heading" data-i18n="settings.color">Accent Color</span>
+          <div class="swatch-row">
+            <button type="button" class="swatch-btn" data-color-value="aqua" data-color-swatch aria-label="Aqua accent"></button>
+            <button type="button" class="swatch-btn" data-color-value="sunset" data-color-swatch aria-label="Sunset accent"></button>
+            <button type="button" class="swatch-btn" data-color-value="lime" data-color-swatch aria-label="Lime accent"></button>
+            <button type="button" class="swatch-btn" data-color-value="royal" data-color-swatch aria-label="Royal accent"></button>
+          </div>
+        </div>
+        <div class="settings-group">
+          <label for="font-selector" data-i18n="settings.font">Font</label>
+          <select id="font-selector" class="settings-select" data-font-selector>
+            <option value="default" data-i18n="font.default">Modern</option>
+            <option value="editorial" data-i18n="font.editorial">Editorial</option>
+            <option value="sharp" data-i18n="font.sharp">Sharp</option>
+          </select>
+        </div>
+        <div class="settings-group">
+          <label for="language-selector" data-i18n="settings.language">Language</label>
+          <select id="language-selector" class="settings-select" data-language-selector>
+            <option value="en" data-i18n="language.en">English</option>
+            <option value="hi" data-i18n="language.hi">Hindi</option>
+            <option value="te" data-i18n="language.te">Telugu</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
 </nav>
 
 <!-- HERO -->
 <section class="hero">
   <div class="hero-layout">
     <div class="hero-content hero-copy">
-      <span class="eyebrow">Available for .NET Full Stack Opportunities</span>
-      <h1>Hi, I'm <span>Manikanta</span></h1>
-      <h2>.NET Full Stack Developer</h2>
-      <p>Building scalable applications with ASP.NET, Angular & SQL Server</p>
+      <span class="eyebrow" data-i18n="home.eyebrow">Available for .NET Full Stack Opportunities</span>
+      <h1 data-i18n-html="home.heroTitle">Hi, I'm <span>Manikanta</span></h1>
+      <h2 data-i18n="home.heroSubtitle">.NET Full Stack Developer</h2>
+      <p data-i18n="home.heroText">Building scalable applications with ASP.NET, Angular & SQL Server</p>
       <div class="buttons">
-        <a href="projects.html" class="btn">View Projects</a>
-        <a href="skills.html" class="btn-outline">View Skills</a>
-        <a href="education.html" class="btn-ghost">Education</a>
+        <a href="projects.html" class="btn" data-i18n="home.viewProjects">View Projects</a>
+        <a href="skills.html" class="btn-outline" data-i18n="home.viewSkills">View Skills</a>
+        <a href="education.html" class="btn-ghost" data-i18n="nav.education">Education</a>
       </div>
       <div class="hero-metrics">
         <div class="metric-card">
           <strong>2.7+</strong>
-          <span>Years Experience</span>
+          <span data-i18n="home.metricExperience">Years Experience</span>
         </div>
         <div class="metric-card">
           <strong>ASP.NET</strong>
-          <span>Enterprise Apps</span>
+          <span data-i18n="home.metricApps">Enterprise Apps</span>
         </div>
         <div class="metric-card">
           <strong>Angular</strong>
-          <span>Modern Frontends</span>
+          <span data-i18n="home.metricFrontend">Modern Frontends</span>
         </div>
       </div>
     </div>
@@ -66,19 +108,19 @@
 <!-- ABOUT -->
 <section id="about" class="glass section-card">
   <div class="section-heading">
-    <span class="section-kicker">Profile</span>
-    <h2>About Me</h2>
+    <span class="section-kicker" data-i18n="home.profile">Profile</span>
+    <h2 data-i18n="home.aboutTitle">About Me</h2>
   </div>
   <div class="info-grid">
     <div class="info-panel">
-      <p>
+      <p data-i18n="home.aboutText">
         2.7+ years of experience in developing enterprise applications using ASP.NET,
         MVC, Angular, and SQL Server. Skilled in bulk data processing and dynamic reporting systems.
       </p>
     </div>
     <div class="info-panel accent-panel">
-      <h3>What I Focus On</h3>
-      <p>Clean backend architecture, dynamic reporting systems, and practical user experiences for business applications.</p>
+      <h3 data-i18n="home.focusTitle">What I Focus On</h3>
+      <p data-i18n="home.focusText">Clean backend architecture, dynamic reporting systems, and practical user experiences for business applications.</p>
     </div>
   </div>
 </section>
@@ -86,16 +128,16 @@
 <!-- CONTACT -->
 <section id="contact" class="glass section-card">
   <div class="section-heading">
-    <span class="section-kicker">Get In Touch</span>
-    <h2>Contact</h2>
+    <span class="section-kicker" data-i18n="home.contactKicker">Get In Touch</span>
+    <h2 data-i18n="nav.contact">Contact</h2>
   </div>
   <div class="contact-strip">
     <div class="contact-chip">
-      <span>Email</span>
+      <span data-i18n="home.email">Email</span>
       <strong>manivolvoji@gmail.com</strong>
     </div>
     <div class="contact-chip">
-      <span>Phone</span>
+      <span data-i18n="home.phone">Phone</span>
       <strong>8096094718</strong>
     </div>
   </div>
@@ -105,5 +147,6 @@
   <p>&copy; 2026 Manikanta</p>
 </footer>
 </div>
+<script src="font-switcher.js"></script>
 </body>
 </html>

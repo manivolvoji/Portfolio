@@ -6,7 +6,7 @@
   <title>Skills | Manikanta</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700&family=Sora:wght@500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -17,36 +17,78 @@
 
 <nav>
   <h2><a href="Home.html">Manikanta</a></h2>
-  <ul>
-    <li><a href="Home.html">Home</a></li>
-    <li><a href="projects.html">Projects</a></li>
-    <li><a href="skills.html">Skills</a></li>
-    <li><a href="education.html">Education</a></li>
-  </ul>
+  <div class="nav-actions">
+    <ul>
+      <li><a href="Home.html" data-i18n="nav.home">Home</a></li>
+      <li><a href="projects.html" data-i18n="nav.projects">Projects</a></li>
+      <li><a href="skills.html" data-i18n="nav.skills">Skills</a></li>
+      <li><a href="education.html" data-i18n="nav.education">Education</a></li>
+    </ul>
+    <div class="settings-wrap">
+      <button class="settings-toggle" type="button" data-settings-toggle aria-expanded="false" aria-controls="site-settings" data-i18n="settings.button">
+        Settings
+      </button>
+      <div class="settings-panel" id="site-settings" data-settings-panel hidden>
+        <div class="settings-group">
+          <label for="theme-selector" data-i18n="settings.theme">Theme</label>
+          <select id="theme-selector" class="settings-select" data-theme-selector>
+            <option value="default" data-i18n="theme.default">Ocean</option>
+            <option value="slate" data-i18n="theme.slate">Slate</option>
+            <option value="ivory" data-i18n="theme.ivory">Ivory</option>
+          </select>
+        </div>
+        <div class="settings-group">
+          <span class="settings-heading" data-i18n="settings.color">Accent Color</span>
+          <div class="swatch-row">
+            <button type="button" class="swatch-btn" data-color-value="aqua" data-color-swatch aria-label="Aqua accent"></button>
+            <button type="button" class="swatch-btn" data-color-value="sunset" data-color-swatch aria-label="Sunset accent"></button>
+            <button type="button" class="swatch-btn" data-color-value="lime" data-color-swatch aria-label="Lime accent"></button>
+            <button type="button" class="swatch-btn" data-color-value="royal" data-color-swatch aria-label="Royal accent"></button>
+          </div>
+        </div>
+        <div class="settings-group">
+          <label for="font-selector" data-i18n="settings.font">Font</label>
+          <select id="font-selector" class="settings-select" data-font-selector>
+            <option value="default" data-i18n="font.default">Modern</option>
+            <option value="editorial" data-i18n="font.editorial">Editorial</option>
+            <option value="sharp" data-i18n="font.sharp">Sharp</option>
+          </select>
+        </div>
+        <div class="settings-group">
+          <label for="language-selector" data-i18n="settings.language">Language</label>
+          <select id="language-selector" class="settings-select" data-language-selector>
+            <option value="en" data-i18n="language.en">English</option>
+            <option value="hi" data-i18n="language.hi">Hindi</option>
+            <option value="te" data-i18n="language.te">Telugu</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
 </nav>
 
 <section class="page-banner">
   <div class="hero-content">
-    <span class="eyebrow">Tech Stack</span>
-    <h1>Technical <span>Skills</span></h1>
-    <p>A snapshot of the tools and technologies I use to build scalable applications.</p>
+    <span class="eyebrow" data-i18n="skills.eyebrow">Tech Stack</span>
+    <h1 data-i18n-html="skills.title">Technical <span>Skills</span></h1>
+    <p data-i18n="skills.subtitle">A snapshot of the tools and technologies I use to build scalable applications.</p>
   </div>
 </section>
 
 <section class="page-section">
   <div class="cards">
-    <div class="card skill-card"><span>Backend</span><strong>ASP.NET</strong></div>
-    <div class="card skill-card"><span>Framework</span><strong>.NET Core</strong></div>
-    <div class="card skill-card"><span>Language</span><strong>C#</strong></div>
-    <div class="card skill-card"><span>Frontend</span><strong>Angular</strong></div>
-    <div class="card skill-card"><span>Database</span><strong>SQL Server</strong></div>
-    <div class="card skill-card"><span>Markup</span><strong>HTML</strong></div>
-    <div class="card skill-card"><span>Styling</span><strong>CSS</strong></div>
-    <div class="card skill-card"><span>Scripting</span><strong>JavaScript</strong></div>
-    <div class="card skill-card"><span>UI</span><strong>Bootstrap</strong></div>
-    <div class="card skill-card"><span>Pattern</span><strong>MVC</strong></div>
-    <div class="card skill-card"><span>Database Logic</span><strong>Stored Procedures</strong></div>
-    <div class="card skill-card"><span>Reports</span><strong>EPPlus</strong></div>
+    <div class="card skill-card"><span data-i18n="skills.backend">Backend</span><strong>ASP.NET</strong></div>
+    <div class="card skill-card"><span data-i18n="skills.framework">Framework</span><strong>.NET Core</strong></div>
+    <div class="card skill-card"><span data-i18n="settings.language">Language</span><strong>C#</strong></div>
+    <div class="card skill-card"><span data-i18n="skills.frontend">Frontend</span><strong>Angular</strong></div>
+    <div class="card skill-card"><span data-i18n="skills.database">Database</span><strong>SQL Server</strong></div>
+    <div class="card skill-card"><span data-i18n="skills.markup">Markup</span><strong>HTML</strong></div>
+    <div class="card skill-card"><span data-i18n="skills.styling">Styling</span><strong>CSS</strong></div>
+    <div class="card skill-card"><span data-i18n="skills.scripting">Scripting</span><strong>JavaScript</strong></div>
+    <div class="card skill-card"><span data-i18n="skills.ui">UI</span><strong>Bootstrap</strong></div>
+    <div class="card skill-card"><span data-i18n="skills.pattern">Pattern</span><strong>MVC</strong></div>
+    <div class="card skill-card"><span data-i18n="skills.dbLogic">Database Logic</span><strong>Stored Procedures</strong></div>
+    <div class="card skill-card"><span data-i18n="skills.reports">Reports</span><strong>EPPlus</strong></div>
   </div>
 </section>
 
@@ -54,5 +96,6 @@
   <p>&copy; 2026 Manikanta</p>
 </footer>
 </div>
+<script src="font-switcher.js"></script>
 </body>
 </html>

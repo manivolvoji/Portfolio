@@ -1,4 +1,4 @@
-@if (currentUrl$ | async; as currentUrl) {
+@if (currentUrl(); as currentUrl) {
   @if (currentUrl === '/login') {
     <router-outlet></router-outlet>
   } @else {
@@ -16,63 +16,41 @@
         </h2>
         <div class="nav-actions">
           <ul>
-            <li><a appCursorBorder routerLink="/home" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">Home</a></li>
-            <li><a appCursorBorder routerLink="/projects" routerLinkActive="active-link">Projects</a></li>
-            <li><a appCursorBorder routerLink="/skills" routerLinkActive="active-link">Skills</a></li>
-            <li><a appCursorBorder routerLink="/education" routerLinkActive="active-link">Education</a></li>
-            <li><a appCursorBorder routerLink="/home" fragment="contact">Contact</a></li>
+            <li><a appCursorBorder routerLink="/home" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">{{ 'nav.home' | translate }}</a></li>
+            <li><a appCursorBorder routerLink="/projects" routerLinkActive="active-link">{{ 'nav.projects' | translate }}</a></li>
+            <li><a appCursorBorder routerLink="/skills" routerLinkActive="active-link">{{ 'nav.skills' | translate }}</a></li>
+            <li><a appCursorBorder routerLink="/education" routerLinkActive="active-link">{{ 'nav.education' | translate }}</a></li>
+            <li><a appCursorBorder routerLink="/home" fragment="contact">{{ 'nav.contact' | translate }}</a></li>
           </ul>
 
-          <div class="theme-switcher">
-            <button appCursorBorder type="button" class="theme-toggle" (click)="toggleThemeMenu()">
-              <span class="theme-toggle-label">Theme</span>
-              <span class="theme-toggle-value">{{ activeTheme() | titlecase }}</span>
-            </button>
-
-            @if (isThemeMenuOpen()) {
-              <div class="theme-panel">
-                <div class="theme-panel-section">
-                  <p class="theme-panel-title">Color Themes</p>
-                  <div class="theme-grid">
-                    @for (theme of themes; track theme.id) {
-                      <button
-                        type="button"
-                        class="theme-chip"
-                        [class.selected]="activeTheme() === theme.id"
-                        (click)="selectTheme(theme.id)">
-                        <span class="theme-swatch" [style.background]="theme.preview"></span>
-                        <span>{{ theme.label }}</span>
-                      </button>
-                    }
-                  </div>
-                </div>
-
-                <div class="theme-panel-section">
-                  <p class="theme-panel-title">Design Styles</p>
-                  <div class="design-list">
-                    @for (design of designs; track design.id) {
-                      <button
-                        type="button"
-                        class="design-chip"
-                        [class.selected]="activeDesign() === design.id"
-                        (click)="selectDesign(design.id)">
-                        <strong>{{ design.label }}</strong>
-                        <span>{{ design.description }}</span>
-                      </button>
-                    }
-                  </div>
-                </div>
-              </div>
-            }
-          </div>
+          <button appCursorBorder type="button" class="settings-trigger" (click)="openSettings()">
+            <span class="settings-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <path d="M12 8.75A3.25 3.25 0 1 0 12 15.25A3.25 3.25 0 1 0 12 8.75Z"></path>
+                <path d="M19.42 12.98A7.9 7.9 0 0 0 19.5 12A7.9 7.9 0 0 0 19.42 11.02L21.51 9.39L19.61 6.09L17.04 7.04A8.44 8.44 0 0 0 15.35 6.06L14.96 3.34H11.04L10.65 6.06A8.44 8.44 0 0 0 8.96 7.04L6.39 6.09L4.49 9.39L6.58 11.02A7.9 7.9 0 0 0 6.5 12A7.9 7.9 0 0 0 6.58 12.98L4.49 14.61L6.39 17.91L8.96 16.96A8.44 8.44 0 0 0 10.65 17.94L11.04 20.66H14.96L15.35 17.94A8.44 8.44 0 0 0 17.04 16.96L19.61 17.91L21.51 14.61L19.42 12.98Z"></path>
+              </svg>
+            </span>
+            <span class="settings-copy">
+              <span class="settings-label">{{ 'nav.settings' | translate }}</span>
+              <span class="settings-value">{{ activeThemeLabel() }}</span>
+            </span>
+          </button>
         </div>
       </nav>
 
       <router-outlet></router-outlet>
 
       <footer>
-        <p>&copy; 2026 Manikanta</p>
+        <p>{{ 'footer.copyright' | translate }}</p>
       </footer>
+
+      <app-settings-drawer
+        [open]="settingsService.drawerOpen()"
+        [settings]="settingsService.settings()"
+        (previewChange)="previewSettings($event)"
+        (applySettings)="applySettings($event)"
+        (resetSettings)="resetSettings()"
+        (closeDrawer)="closeSettings()"></app-settings-drawer>
     </div>
   }
 }

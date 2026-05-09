@@ -1,27 +1,27 @@
 <section class="hero">
   <div class="hero-layout">
     <div class="hero-content hero-copy">
-      <span class="eyebrow">Available for .NET Full Stack Opportunities</span>
-      <h1>Hi, I'm <span>Manikanta</span></h1>
-      <h2>.NET Full Stack Developer</h2>
-      <p>Building scalable applications with ASP.NET, Angular &amp; SQL Server</p>
+      <span class="eyebrow">{{ 'home.eyebrow' | translate }}</span>
+      <h1>{{ 'home.greeting' | translate }} <span>Manikanta</span></h1>
+      <h2>{{ 'home.role' | translate }}</h2>
+      <p>{{ 'home.tagline' | translate }}</p>
       <div class="buttons">
-        <a appCursorBorder routerLink="/projects" class="btn">View Projects</a>
-        <a appCursorBorder routerLink="/skills" class="btn-outline">View Skills</a>
-        <a appCursorBorder routerLink="/education" class="btn-ghost">Education</a>
+        <a appCursorBorder routerLink="/projects" class="btn">{{ 'home.viewProjects' | translate }}</a>
+        <a appCursorBorder routerLink="/skills" class="btn-outline">{{ 'home.viewSkills' | translate }}</a>
+        <a appCursorBorder routerLink="/education" class="btn-ghost">{{ 'home.education' | translate }}</a>
       </div>
       <div class="hero-metrics">
         <div appCursorBorder class="metric-card">
           <strong>2.7+</strong>
-          <span>Years Experience</span>
+          <span>{{ 'home.metricExperience' | translate }}</span>
         </div>
         <div appCursorBorder class="metric-card">
           <strong>ASP.NET</strong>
-          <span>Enterprise Apps</span>
+          <span>{{ 'home.metricEnterprise' | translate }}</span>
         </div>
         <div appCursorBorder class="metric-card">
           <strong>Angular</strong>
-          <span>Modern Frontends</span>
+          <span>{{ 'home.metricFrontend' | translate }}</span>
         </div>
       </div>
     </div>
@@ -35,35 +35,32 @@
 
 <section class="glass section-card">
   <div class="section-heading">
-    <span class="section-kicker">Profile</span>
-    <h2>About Me</h2>
+    <span class="section-kicker">{{ 'home.profileTag' | translate }}</span>
+    <h2>{{ 'home.aboutTitle' | translate }}</h2>
   </div>
   <div class="info-grid">
     <div appCursorBorder class="info-panel">
-      <p>
-        2.7+ years of experience in developing enterprise applications using ASP.NET,
-        MVC, Angular, and SQL Server. Skilled in bulk data processing and dynamic reporting systems.
-      </p>
+      <p>{{ 'home.aboutBody' | translate }}</p>
     </div>
     <div appCursorBorder class="info-panel accent-panel">
-      <h3>What I Focus On</h3>
-      <p>Clean backend architecture, dynamic reporting systems, and practical user experiences for business applications.</p>
+      <h3>{{ 'home.focusTitle' | translate }}</h3>
+      <p>{{ 'home.focusBody' | translate }}</p>
     </div>
   </div>
 </section>
 
 <section id="contact" class="glass section-card">
   <div class="section-heading">
-    <span class="section-kicker">Get In Touch</span>
-    <h2>Contact</h2>
+    <span class="section-kicker">{{ 'home.contactTag' | translate }}</span>
+    <h2>{{ 'home.contactTitle' | translate }}</h2>
   </div>
   <div class="contact-strip">
     <div appCursorBorder class="contact-chip">
-      <span>Email</span>
+      <span>{{ 'home.email' | translate }}</span>
       <strong>manivolvoji&#64;gmail.com</strong>
     </div>
     <div appCursorBorder class="contact-chip">
-      <span>Phone</span>
+      <span>{{ 'home.phone' | translate }}</span>
       <strong>8096094718</strong>
     </div>
   </div>
