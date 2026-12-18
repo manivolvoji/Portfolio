@@ -12,7 +12,9 @@ export const appConfig: ApplicationConfig = {
     provideRouter(
       routes,
       withInMemoryScrolling({
-        scrollPositionRestoration: 'enabled',
+        // top/back positions are applied instantly in AppComponent: the router's own
+        // scroll follows the page's smooth scrolling and gets cut off by view transitions
+        scrollPositionRestoration: 'disabled',
         anchorScrolling: 'enabled'
       }),
       withViewTransitions()

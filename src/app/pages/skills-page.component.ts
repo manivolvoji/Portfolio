@@ -1,11 +1,13 @@
 import { Component } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { CursorBorderDirective } from '../directives/cursor-border.directive';
+import { RouterLink } from '@angular/router';
+import { RevealDirective } from '../directives/reveal.directive';
+import { SplitTextDirective } from '../directives/split-text.directive';
 
 @Component({
   selector: 'app-skills-page',
   standalone: true,
-  imports: [CursorBorderDirective, TranslatePipe],
+  imports: [RouterLink, RevealDirective, TranslatePipe, SplitTextDirective],
   templateUrl: './skills-page.component.html'
 })
 export class SkillsPageComponent {

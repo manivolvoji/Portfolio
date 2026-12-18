@@ -1,74 +1,85 @@
-@if (project(); as currentProject) {
-  <section class="page-banner">
-    <div class="hero-content">
-      <span class="eyebrow">{{ currentProject.categoryKey | translate }}</span>
-      <h1>{{ currentProject.titleKey | translate }}</h1>
-      <p>{{ currentProject.summaryKey | translate }}</p>
-    </div>
-  </section>
+@if (project(); as p) {
+  <section class="page">
+    <div class="wrap">
+      <header class="page-head has-symbol">
+        @defer (on idle) {
+          <app-particle-symbol class="head-symbol" [shape]="shape()"></app-particle-symbol>
+        }
+        <span class="label">(0{{ index() + 1 }} / 0{{ total }}) · {{ p.categoryKey | translate }}</span>
+        <h1 [appSplitText]="p.titleKey | translate"></h1>
+        <p class="lede words" [appSplitText]="p.summaryKey | translate" splitBy="word" [splitDelay]="500"></p>
+        <div class="detail-meta">
+          <div class="meta-cell"><span class="label">Category</span><strong>{{ p.categoryKey | translate }}</strong></div>
+          <div class="meta-cell"><span class="label">Core stack</span><strong>{{ p.technologies.slice(0, 3).join(', ') }}</strong></div>
+          <div class="meta-cell"><span class="label">Scope</span><strong>{{ p.highlightKeys.length }} deliverables · {{ p.challengeKeys.length }} challenges</strong></div>
+        </div>
+      </header>
 
-  <section class="page-section detail-grid">
-    <article appCursorBorder class="detail-card feature-card">
-      <span class="section-kicker">{{ 'projects.overviewTag' | translate }}</span>
-      <h2>{{ 'projects.overviewTitle' | translate }}</h2>
-      <p>{{ currentProject.overviewKey | translate }}</p>
+      <div class="detail-body">
+        <div>
+          <span class="label">({{ 'projects.overviewTitle' | translate }})</span>
+          <p class="big reveal" appReveal style="margin-top: 18px">{{ p.overviewKey | translate }}</p>
+        </div>
 
-      <div class="detail-block">
-        <h3>{{ 'projects.roleTitle' | translate }}</h3>
-        <p>{{ currentProject.roleKey | translate }}</p>
-      </div>
-
-      <div class="detail-block">
-        <h3>{{ 'projects.outcomeTitle' | translate }}</h3>
-        <p>{{ currentProject.outcomeKey | translate }}</p>
-      </div>
-    </article>
-
-    <aside class="detail-sidebar">
-      <div appCursorBorder class="detail-card feature-card">
-        <span class="section-kicker">{{ 'projects.techTag' | translate }}</span>
-        <h3>{{ 'projects.techTitle' | translate }}</h3>
-        <div class="tech-list">
-          @for (tech of currentProject.technologies; track tech) {
-            <span class="tech-pill">{{ tech }}</span>
-          }
+        <div>
+          <div class="detail-block">
+            <span class="label">{{ 'projects.roleTitle' | translate }}</span>
+            <p>{{ p.roleKey | translate }}</p>
+          </div>
+          <div class="detail-block">
+            <span class="label">{{ 'projects.workTitle' | translate }}</span>
+            <ul class="tick-list">
+              @for (h of p.highlightKeys; track h) {
+                <li>{{ h | translate }}</li>
+              }
+            </ul>
+          </div>
+          <div class="detail-block">
+            <span class="label">{{ 'projects.challengeTitle' | translate }}</span>
+            <ul class="tick-list">
+              @for (c of p.challengeKeys; track c) {
+                <li>{{ c | translate }}</li>
+              }
+            </ul>
+          </div>
+          <div class="detail-block">
+            <span class="label">{{ 'projects.outcomeTitle' | translate }}</span>
+            <p>{{ p.outcomeKey | translate }}</p>
+          </div>
+          <div class="detail-block">
+            <span class="label">{{ 'projects.techTitle' | translate }}</span>
+            <div class="tech-list">
+              @for (tech of p.technologies; track tech; let i = $index) {
+                <span class="chip" [class.accent]="i === 0" [class.outline]="i % 3 === 2">{{ tech }}</span>
+              }
+            </div>
+          </div>
         </div>
       </div>
 
-      <div appCursorBorder class="detail-card feature-card">
-        <span class="section-kicker">{{ 'projects.workTag' | translate }}</span>
-        <h3>{{ 'projects.workTitle' | translate }}</h3>
-        <ul class="detail-list">
-          @for (highlight of currentProject.highlightKeys; track highlight) {
-            <li>{{ highlight | translate }}</li>
-          }
-        </ul>
-      </div>
-
-      <div appCursorBorder class="detail-card feature-card">
-        <span class="section-kicker">{{ 'projects.challengeTag' | translate }}</span>
-        <h3>{{ 'projects.challengeTitle' | translate }}</h3>
-        <ul class="detail-list">
-          @for (challenge of currentProject.challengeKeys; track challenge) {
-            <li>{{ challenge | translate }}</li>
-          }
-        </ul>
-      </div>
-    </aside>
-  </section>
-
-  <section class="page-section">
-    <a appCursorBorder routerLink="/projects" class="btn-outline back-link">{{ 'projects.back' | translate }}</a>
+      <ul class="rows">
+        <li>
+          <a class="row" [routerLink]="['/projects', next().slug]">
+            <span class="label">Next</span>
+            <span class="row-title">{{ next().titleKey | translate }}</span>
+            <span class="row-text">{{ next().summaryKey | translate }}</span>
+            <span class="tag">{{ next().categoryKey | translate }}</span>
+            <span class="row-arrow">↗</span>
+          </a>
+        </li>
+      </ul>
+      <p style="margin-top: 30px"><a routerLink="/projects" class="pill">← {{ 'projects.back' | translate }}</a></p>
+    </div>
   </section>
 } @else {
-  <section class="page-banner">
-    <div class="hero-content">
-      <span class="eyebrow">{{ 'projects.notFoundTag' | translate }}</span>
-      <h1>{{ 'projects.notFoundTitle' | translate }}</h1>
-      <p>{{ 'projects.notFoundBody' | translate }}</p>
-      <div class="buttons">
-        <a appCursorBorder routerLink="/projects" class="btn-outline">{{ 'projects.back' | translate }}</a>
-      </div>
+  <section class="page">
+    <div class="wrap">
+      <header class="page-head">
+        <span class="label">({{ 'projects.notFoundTag' | translate }})</span>
+        <h1>{{ 'projects.notFoundTitle' | translate }}</h1>
+        <p class="lede">{{ 'projects.notFoundBody' | translate }}</p>
+        <p><a routerLink="/projects" class="pill">← {{ 'projects.back' | translate }}</a></p>
+      </header>
     </div>
   </section>
 }

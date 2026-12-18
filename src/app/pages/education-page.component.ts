@@ -1,11 +1,11 @@
 import { Component } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { CursorBorderDirective } from '../directives/cursor-border.directive';
+import { SplitTextDirective } from '../directives/split-text.directive';
 
 @Component({
   selector: 'app-education-page',
   standalone: true,
-  imports: [CursorBorderDirective, TranslatePipe],
+  imports: [TranslatePipe, SplitTextDirective],
   templateUrl: './education-page.component.html'
 })
 export class EducationPageComponent {}

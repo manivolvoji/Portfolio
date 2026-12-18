@@ -8,109 +8,158 @@
   min-height: 100vh;
   display: grid;
   place-items: center;
-  padding: 32px 16px;
+  padding: 32px clamp(16px, 4vw, 56px);
   overflow: hidden;
-  background:
-    linear-gradient(rgba(4, 10, 20, 0.65), rgba(4, 10, 20, 0.82)),
-    url('/assets/login-bg.png') center/cover no-repeat;
+  background-color: var(--paper);
+  background-image: radial-gradient(var(--line) 1px, transparent 1px);
+  background-size: 18px 18px;
 }
 
+/* giant outlined name in the background */
 .login-backdrop {
   position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(circle at 20% 20%, rgba(64, 217, 255, 0.24), transparent 28%),
-    radial-gradient(circle at 80% 10%, rgba(124, 240, 210, 0.18), transparent 30%);
+  inset: auto 0 -0.12em;
+  pointer-events: none;
+}
+
+.login-backdrop::before {
+  content: 'Manikanta.';
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(44px, 12vw, 200px);
+  letter-spacing: -0.04em;
+  line-height: 0.8;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--accent) 35%, transparent);
+  padding-left: clamp(16px, 4vw, 56px);
 }
 
 .login-panel {
   position: relative;
   z-index: 1;
-  width: min(980px, 100%);
+  width: min(1040px, 100%);
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  padding: 24px;
-  border-radius: 32px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(8, 18, 32, 0.72);
-  backdrop-filter: blur(18px);
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+  grid-template-columns: 1.05fr 0.95fr;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 60px 120px -50px rgba(0, 0, 0, 0.6);
+  background: linear-gradient(160deg, var(--surface-2), var(--surface));
+  animation: in 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes in {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
 }
 
 .login-copy,
 .login-form {
-  padding: 24px;
-  border-radius: 24px;
-  background: rgba(255, 255, 255, 0.04);
+  padding: clamp(26px, 4vw, 48px);
+}
+
+.login-copy {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--line);
 }
 
 .login-badge {
   display: inline-flex;
-  padding: 8px 14px;
-  border-radius: 999px;
-  border: 1px solid rgba(124, 240, 210, 0.26);
-  background: rgba(124, 240, 210, 0.1);
-  color: #7cf0d2;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  font-size: 12px;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
+  color: var(--muted);
+}
+
+.login-badge::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 2px;
+  transform: rotate(45deg);
 }
 
 .login-copy h1 {
-  margin-top: 18px;
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(2.2rem, 4vw, 3.5rem);
+  margin-top: 26px;
+  font-size: clamp(40px, 5vw, 72px);
+  letter-spacing: -0.045em;
+  line-height: 0.95;
 }
 
 .login-copy p {
-  margin-top: 14px;
-  color: #9fb1c7;
+  margin-top: 18px;
+  max-width: 400px;
+  color: var(--ink-2);
+  font-size: 17px;
 }
 
 .demo-details {
-  margin-top: 24px;
-  padding: 18px;
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  margin-top: auto;
+  padding-top: 32px;
 }
 
-.demo-details p + p {
-  margin-top: 10px;
+.demo-details p {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.demo-details strong {
+  font-weight: 400;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
 .login-form {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 24px;
+  justify-content: center;
 }
 
 .field span {
   display: block;
-  margin-bottom: 8px;
-  color: #d7e3f7;
-  font-size: 0.95rem;
+  margin-bottom: 6px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
 .field input {
   width: 100%;
-  padding: 14px 16px;
-  border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.06);
-  color: #f5f7fb;
+  padding: 8px 0 12px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 18px;
   outline: none;
+  transition: border-color 0.3s ease;
 }
 
 .field input::placeholder {
-  color: #7d90a8;
+  color: color-mix(in srgb, var(--muted) 70%, transparent);
 }
 
 .field input:focus {
-  border-color: rgba(124, 240, 210, 0.56);
-  box-shadow: 0 0 0 3px rgba(124, 240, 210, 0.12);
+  border-bottom-color: var(--ink);
 }
 
 .remember-row {
@@ -118,13 +167,17 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+  font-size: 14px;
 }
 
 .remember-me {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: #d7e3f7;
+}
+
+.remember-me input {
+  accent-color: var(--accent);
 }
 
 .submit-btn,
@@ -133,16 +186,18 @@
 }
 
 .submit-btn {
-  padding: 14px 18px;
-  border: none;
+  height: 54px;
+  border: 1px solid var(--accent);
   border-radius: 999px;
-  font-weight: 700;
-  color: #041018;
-  background: linear-gradient(135deg, #7cf0d2, #40d9ff);
-  transition: transform 0.25s ease, opacity 0.25s ease;
+  font: inherit;
+  font-size: 15px;
+  color: var(--on-accent);
+  background: var(--accent);
+  transition: background 0.3s ease, border-color 0.3s ease;
 }
 
 .submit-btn:hover:not(:disabled) {
+  box-shadow: 0 14px 40px -10px var(--glow);
   transform: translateY(-2px);
 }
 
@@ -155,33 +210,44 @@
   padding: 0;
   border: none;
   background: transparent;
-  color: #7cf0d2;
+  color: var(--ink);
   font: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 4px;
 }
 
 .login-message {
-  min-height: 24px;
-  font-size: 0.95rem;
+  min-height: 22px;
+  margin: 0;
+  font-size: 14px;
 }
 
 .login-message.info {
-  color: #d9faff;
+  color: var(--ink-2);
 }
 
 .login-message.success {
-  color: #7dffbf;
+  color: #1d7a3e;
 }
 
 .login-message.error {
-  color: #ffb3b3;
+  color: var(--accent);
 }
 
 .register-text {
-  color: #9fb1c7;
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
 }
 
 @media (max-width: 860px) {
   .login-panel {
     grid-template-columns: 1fr;
+  }
+
+  .login-copy {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
   }
 }

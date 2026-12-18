@@ -1,26 +1,20 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, inject } from '@angular/core';
+import { Component, HostListener, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { TranslatePipe } from '@ngx-translate/core';
-import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { NavigationEnd, Router, RouterLink, RouterOutlet, Scroll } from '@angular/router';
 import { filter, map, startWith } from 'rxjs/operators';
-import { SettingsDrawerComponent } from './components/settings-drawer/settings-drawer.component';
-import { CursorBorderDirective } from './directives/cursor-border.directive';
-import { PortfolioSettings, THEME_PRESETS } from './services/settings.models';
+import { FancyCursorComponent } from './components/fancy-cursor/fancy-cursor.component';
+import { ParticleBackdropComponent } from './components/particle-backdrop/particle-backdrop.component';
+import { LanguageId } from './services/settings.models';
 import { SettingsService } from './services/settings.service';
+
+const INVERT_KEY = 'portfolio-inverted';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [
-    CommonModule,
-    RouterOutlet,
-    RouterLink,
-    RouterLinkActive,
-    CursorBorderDirective,
-    TranslatePipe,
-    SettingsDrawerComponent
-  ],
+  imports: [CommonModule, RouterOutlet, RouterLink, TranslatePipe, ParticleBackdropComponent, FancyCursorComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })
@@ -37,28 +31,56 @@ export class AppComponent {
     { initialValue: this.router.url }
   );
 
-  protected readonly activeThemeLabel = computed(() => {
-    const theme = this.settingsService.activeSettings().theme;
-    return THEME_PRESETS.find((item) => item.id === theme)?.label ?? 'Ocean';
-  });
+  protected readonly languages: { id: LanguageId; label: string }[] = [
+    { id: 'en', label: 'EN' },
+    { id: 'te', label: 'తె' },
+    { id: 'hi', label: 'हि' }
+  ];
 
-  protected openSettings(): void {
-    this.settingsService.openDrawer();
+  protected readonly inverted = signal(localStorage.getItem(INVERT_KEY) === '1');
+  protected readonly menuOpen = signal(false);
+  protected readonly scrolled = signal(false);
+  protected readonly progress = signal(0);
+  protected readonly year = new Date().getFullYear();
+
+  constructor() {
+    document.body.classList.toggle('inverted', this.inverted());
+    this.router.events.pipe(filter((e) => e instanceof NavigationEnd)).subscribe(() => this.menuOpen.set(false));
+    // new page: jump to the top; back/forward: return to where you were. Anchors (#work) are left to the router.
+    this.router.events.pipe(filter((e): e is Scroll => e instanceof Scroll)).subscribe((e) => {
+      if (e.anchor) return;
+      const [left, top] = e.position ?? [0, 0];
+      window.scrollTo({ left, top, behavior: 'instant' });
+    });
   }
 
-  protected closeSettings(): void {
-    this.settingsService.closeDrawer();
+  protected isLogin(url: string): boolean {
+    return url === '/login' || url.startsWith('/login?');
   }
 
-  protected previewSettings(settings: PortfolioSettings): void {
-    this.settingsService.preview(settings);
+  protected toggleInvert(): void {
+    const next = !this.inverted();
+    this.inverted.set(next);
+    document.body.classList.toggle('inverted', next);
+    localStorage.setItem(INVERT_KEY, next ? '1' : '0');
   }
 
-  protected applySettings(settings: PortfolioSettings): void {
-    this.settingsService.apply(settings);
+  protected setLanguage(language: LanguageId): void {
+    this.settingsService.apply({ ...this.settingsService.settings(), language });
   }
 
-  protected resetSettings(): void {
-    this.settingsService.reset();
+  protected toggleMenu(): void {
+    this.menuOpen.update((open) => !open);
+  }
+
+  protected backToTop(): void {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  @HostListener('window:scroll')
+  protected onScroll(): void {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    this.scrolled.set(window.scrollY > 24);
+    this.progress.set(max > 0 ? Math.min(1, window.scrollY / max) : 0);
   }
 }

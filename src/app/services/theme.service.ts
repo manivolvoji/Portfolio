@@ -18,7 +18,5 @@ export class ThemeService {
     root.lang = settings.language;
     root.style.setProperty('--primary', settings.primaryColor);
     root.style.setProperty('--secondary', settings.accentColor);
-    root.style.setProperty('--accent', settings.primaryColor);
-    root.style.setProperty('--accent-strong', settings.accentColor);
   }
 }

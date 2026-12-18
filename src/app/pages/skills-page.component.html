@@ -1,15 +1,21 @@
-<section class="page-banner">
-  <div class="hero-content">
-    <span class="eyebrow">{{ 'skills.eyebrow' | translate }}</span>
-    <h1>{{ 'skills.title' | translate }} <span>{{ 'skills.titleAccent' | translate }}</span></h1>
-    <p>{{ 'skills.subtitle' | translate }}</p>
-  </div>
-</section>
+<section class="page">
+  <div class="wrap">
+    <header class="page-head">
+      <span class="label">({{ 'skills.eyebrow' | translate }})</span>
+      <h1><span [appSplitText]="('skills.title' | translate) + ' ' + ('skills.titleAccent' | translate)"></span><span class="accent split-dot">.</span></h1>
+      <div class="page-head-row">
+        <p class="lede words" [appSplitText]="'skills.subtitle' | translate" splitBy="word" [splitDelay]="500"></p>
+        <a routerLink="/home" fragment="stack" class="pill small">Throw them around ↗</a>
+      </div>
+    </header>
 
-<section class="page-section">
-  <div class="cards">
-    @for (skill of skillCards; track skill.label) {
-      <div appCursorBorder class="card skill-card"><span>{{ skill.categoryKey | translate }}</span><strong>{{ skill.label }}</strong></div>
-    }
+    <div class="cols">
+      @for (skill of skillCards; track skill.label; let i = $index) {
+        <div class="col reveal" appReveal [style.transition-delay]="(i % 4) * 0.06 + 's'">
+          <span class="num">{{ i < 9 ? '0' + (i + 1) : i + 1 }} · {{ skill.categoryKey | translate }}</span>
+          <h3>{{ skill.label }}</h3>
+        </div>
+      }
+    </div>
   </div>
 </section>

@@ -1,14 +1,14 @@
-import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { RouterLink } from '@angular/router';
-import { CursorBorderDirective } from '../directives/cursor-border.directive';
+import { ParticleSymbolComponent } from '../components/particle-symbol/particle-symbol.component';
+import { SplitTextDirective } from '../directives/split-text.directive';
 import { PROJECTS } from '../projects.data';
 
 @Component({
   selector: 'app-projects-page',
   standalone: true,
-  imports: [CommonModule, RouterLink, CursorBorderDirective, TranslatePipe],
+  imports: [RouterLink, TranslatePipe, ParticleSymbolComponent, SplitTextDirective],
   templateUrl: './projects-page.component.html'
 })
 export class ProjectsPageComponent {

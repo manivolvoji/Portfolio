@@ -1,67 +1,237 @@
-<section class="hero">
-  <div class="hero-layout">
-    <div class="hero-content hero-copy">
-      <span class="eyebrow">{{ 'home.eyebrow' | translate }}</span>
-      <h1>{{ 'home.greeting' | translate }} <span>Manikanta</span></h1>
-      <h2>{{ 'home.role' | translate }}</h2>
-      <p>{{ 'home.tagline' | translate }}</p>
-      <div class="buttons">
-        <a appCursorBorder routerLink="/projects" class="btn">{{ 'home.viewProjects' | translate }}</a>
-        <a appCursorBorder routerLink="/skills" class="btn-outline">{{ 'home.viewSkills' | translate }}</a>
-        <a appCursorBorder routerLink="/education" class="btn-ghost">{{ 'home.education' | translate }}</a>
+<!-- ============================== HERO (3D particles) ============================== -->
+<!-- A tall section with a sticky full-screen stage. Scrolling morphs the particles
+     galaxy → name → </> → globe; the captions below follow the current shape. -->
+<section class="warp" id="top" [attr.data-phase]="phase()">
+  <div class="stage">
+    @defer (on idle) {
+      <app-particle-hero (phase)="phase.set($event)"></app-particle-hero>
+    }
+    <div class="vignette" aria-hidden="true"></div>
+
+    <div class="hud wrap">
+      <div class="hud-top">
+        <span class="label">Portfolio · {{ clock() }} IST</span>
+        <span class="avail"><i></i>Available for .NET roles</span>
       </div>
-      <div class="hero-metrics">
-        <div appCursorBorder class="metric-card">
-          <strong>2.7+</strong>
-          <span>{{ 'home.metricExperience' | translate }}</span>
+
+      <div class="caps">
+        <div class="cap cap-0">
+          <p class="eyebrow">Hello, I'm Manikanta</p>
+          <h1 class="big">I build software<br /><span class="grad">that moves data.</span></h1>
         </div>
-        <div appCursorBorder class="metric-card">
-          <strong>ASP.NET</strong>
-          <span>{{ 'home.metricEnterprise' | translate }}</span>
+
+        <div class="cap cap-1">
+          <p class="eyebrow">.NET Full Stack Developer</p>
+          <p class="lead">2.7+ years building enterprise applications.</p>
         </div>
-        <div appCursorBorder class="metric-card">
-          <strong>Angular</strong>
-          <span>{{ 'home.metricFrontend' | translate }}</span>
+
+        <div class="cap cap-2">
+          <p class="eyebrow">What I work with</p>
+          <p class="lead">Scalable back-ends and dashboards with</p>
+          <ul class="chips">
+            <li>ASP.NET</li><li>C#</li><li>MVC</li><li>Angular</li><li>SQL Server</li><li>EPPlus</li>
+          </ul>
+        </div>
+
+        <div class="cap cap-3">
+          <p class="eyebrow">Open to work · India</p>
+          <h2 class="big">Let's build<br /><span class="grad">something great.</span></h2>
+          <div class="cta">
+            <a routerLink="/home" fragment="work" class="btn-glow">{{ 'home.viewProjects' | translate }}</a>
+            <a routerLink="/home" fragment="contact" class="btn-ghost">Get in touch</a>
+          </div>
         </div>
       </div>
-    </div>
-    <div class="hero-photo-wrap">
-      <div appCursorBorder class="hero-photo-frame">
-        <img src="assets/profile.png" alt="Manikanta profile photo" class="hero-photo">
+
+      <div class="hud-foot">
+        <div class="steps" aria-hidden="true">
+          @for (s of ['Intro', 'Name', 'Stack', 'Hire']; track s; let i = $index) {
+            <span [class.on]="phase() === i">{{ pad(i + 1) }} {{ s }}</span>
+          }
+        </div>
+        <span class="scroll-hint" aria-hidden="true"><i></i>Scroll</span>
       </div>
     </div>
   </div>
 </section>
 
-<section class="glass section-card">
-  <div class="section-heading">
-    <span class="section-kicker">{{ 'home.profileTag' | translate }}</span>
-    <h2>{{ 'home.aboutTitle' | translate }}</h2>
-  </div>
-  <div class="info-grid">
-    <div appCursorBorder class="info-panel">
-      <p>{{ 'home.aboutBody' | translate }}</p>
+<!-- ============================== ABOUT ============================== -->
+<section class="sec" id="about">
+  <div class="wrap about">
+    <div class="about-card reveal" appReveal>
+      @defer (on viewport; prefetch on idle) {
+        <app-id-card></app-id-card>
+      } @placeholder {
+        <div class="card-ph"></div>
+      }
     </div>
-    <div appCursorBorder class="info-panel accent-panel">
-      <h3>{{ 'home.focusTitle' | translate }}</h3>
-      <p>{{ 'home.focusBody' | translate }}</p>
+
+    <div class="about-copy">
+      <p class="label">About</p>
+      <h2 class="statement" appReveal>
+        <span class="mask"><span>I build <em>clean back-ends</em></span></span>
+        <span class="mask"><span class="d1">and reports that</span></span>
+        <span class="mask"><span class="d2"><em>write themselves.</em></span></span>
+      </h2>
+      <p class="about-body reveal" appReveal>{{ 'home.aboutBody' | translate }}</p>
+      <p class="about-body muted reveal" appReveal>{{ 'home.focusBody' | translate }}</p>
+
+      <div class="stats" #statsRow>
+        @for (stat of stats; track stat.label; let i = $index) {
+          <div class="stat">
+            <strong>{{ statValues()[i] }}<span class="accent">{{ stat.suffix }}</span></strong>
+            <span>{{ stat.label }}</span>
+          </div>
+        }
+      </div>
     </div>
   </div>
 </section>
 
-<section id="contact" class="glass section-card">
-  <div class="section-heading">
-    <span class="section-kicker">{{ 'home.contactTag' | translate }}</span>
-    <h2>{{ 'home.contactTitle' | translate }}</h2>
+<!-- ============================== WORK ============================== -->
+<section class="sec" id="work">
+  <div class="wrap">
+    <div class="sec-head" appReveal>
+      <h2 class="sec-title"><span appSplitText="Selected" splitOnView></span>&ngsp;<em appSplitText="work" splitOnView [splitDelay]="436"></em></h2>
+      <span class="label sec-count">{{ pad(projects.length) }} projects</span>
+    </div>
+
+    <ul class="rows">
+      @for (p of projects; track p.slug; let i = $index) {
+        <li class="reveal" appReveal>
+          <a class="row" [routerLink]="['/projects', p.slug]">
+            <span class="label">{{ pad(i + 1) }}</span>
+            <span class="row-title">{{ p.titleKey | translate }}</span>
+            <span class="row-text">{{ p.summaryKey | translate }}</span>
+            <span class="tag">{{ p.categoryKey | translate }}</span>
+            <span class="row-arrow">↗</span>
+          </a>
+        </li>
+      }
+    </ul>
   </div>
-  <div class="contact-strip">
-    <div appCursorBorder class="contact-chip">
-      <span>{{ 'home.email' | translate }}</span>
-      <strong>manivolvoji&#64;gmail.com</strong>
+</section>
+
+<!-- ============================== EXPERTISE ============================== -->
+<section class="sec" id="focus">
+  <div class="wrap">
+    <div class="sec-head" appReveal>
+      <h2 class="sec-title"><span appSplitText="What I" splitOnView></span>&ngsp;<em appSplitText="do" splitOnView [splitDelay]="340"></em></h2>
+      <span class="label sec-count">Expertise</span>
     </div>
-    <div appCursorBorder class="contact-chip">
-      <span>{{ 'home.phone' | translate }}</span>
-      <strong>8096094718</strong>
+    <div class="cols">
+      @for (item of focus; track item.title; let i = $index) {
+        <div class="col reveal" appReveal [style.transition-delay]="i * 0.1 + 's'">
+          <span class="num">{{ pad(i + 1) }}</span>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.body }}</p>
+        </div>
+      }
     </div>
+  </div>
+</section>
+
+<!-- ============================== STACK ============================== -->
+<section class="sec" id="stack">
+  <div class="wrap">
+    <div class="sec-head" appReveal>
+      <h2 class="sec-title"><span appSplitText="The" splitOnView></span>&ngsp;<em appSplitText="stack" splitOnView [splitDelay]="276"></em></h2>
+      <span class="label sec-count">Tools I use daily</span>
+    </div>
+    <div class="stack">
+      @for (group of stackGroups; track group.id; let i = $index) {
+        <div class="stack-col reveal" appReveal [style.transition-delay]="i * 0.1 + 's'">
+          <span class="label">{{ group.label }}</span>
+          <ul>
+            @for (item of itemsIn(group.id); track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ============================== EDUCATION ============================== -->
+<section class="sec" id="education">
+  <div class="wrap">
+    <div class="sec-head" appReveal>
+      <h2 class="sec-title"><span [appSplitText]="'nav.education' | translate" splitOnView></span></h2>
+      <span class="label sec-count">Foundations</span>
+    </div>
+    <ul class="rows">
+      <li class="row edu reveal" appReveal>
+        <span class="label">{{ 'education.graduationYear' | translate }}</span>
+        <span class="row-title">{{ 'education.graduationTitle' | translate }}</span>
+        <span class="row-text">{{ 'education.graduationField' | translate }}<br>{{ 'education.graduationCollege' | translate }}</span>
+        <span class="tag">{{ 'education.graduationTag' | translate }}</span>
+      </li>
+      <li class="row edu reveal" appReveal>
+        <span class="label">{{ 'education.intermediateYear' | translate }}</span>
+        <span class="row-title">{{ 'education.intermediateTitle' | translate }}</span>
+        <span class="row-text">{{ 'education.intermediateCollege' | translate }}</span>
+        <span class="tag">{{ 'education.intermediateTag' | translate }}</span>
+      </li>
+      <li class="row edu reveal" appReveal>
+        <span class="label">{{ 'education.schoolingYear' | translate }}</span>
+        <span class="row-title">{{ 'education.schoolingTitle' | translate }}</span>
+        <span class="row-text">{{ 'education.schoolingSchool' | translate }}</span>
+        <span class="tag">{{ 'education.schoolingTag' | translate }}</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================== CONTACT ============================== -->
+<section class="sec" id="contact">
+  <div class="wrap contact">
+    <div class="contact-copy">
+      <p class="label">Contact</p>
+      <h2 class="contact-title" appReveal>
+        <span class="mask"><span>Let's work</span></span>
+        <span class="mask"><span class="d1"><em>together.</em></span></span>
+      </h2>
+      <p class="contact-intro">Open to .NET full stack roles and focused freelance work: enterprise apps, data pipelines and reporting.</p>
+      <div class="contact-links">
+        <a class="big-link" [href]="'mailto:' + contact.email">{{ contact.email }}</a>
+        <a class="big-link" [href]="'tel:+91' + contact.phone">{{ contact.phoneDisplay }}</a>
+      </div>
+    </div>
+
+    <form class="contact-form" (ngSubmit)="send()" novalidate>
+      <label class="field">
+        <span class="label">Name</span>
+        <input name="name" [(ngModel)]="form.name" autocomplete="name" placeholder="Your name">
+      </label>
+      <label class="field">
+        <span class="label">Email</span>
+        <input name="email" type="email" [(ngModel)]="form.email" autocomplete="email" placeholder="you@company.com">
+      </label>
+      <fieldset class="field">
+        <legend class="label">Reason</legend>
+        <div class="reasons">
+          @for (reason of reasons; track reason) {
+            <label class="pill small ghost" [class.active]="form.reason === reason">
+              <input type="radio" name="reason" [value]="reason" [(ngModel)]="form.reason">{{ reason }}
+            </label>
+          }
+        </div>
+      </fieldset>
+      <label class="field">
+        <span class="label">Message</span>
+        <textarea name="message" rows="4" [(ngModel)]="form.message" placeholder="Tell me a little about it"></textarea>
+      </label>
+      <div class="form-foot">
+        <button type="submit" class="pill solid">Send message</button>
+        <p class="form-note">
+          @if (formError()) {
+            <span class="accent">{{ formError() }}</span>
+          } @else {
+            Opens your email app, ready to send.
+          }
+        </p>
+      </div>
+    </form>
   </div>
 </section>

@@ -1,56 +1,78 @@
-@if (currentUrl(); as currentUrl) {
-  @if (currentUrl === '/login') {
+@if (currentUrl(); as url) {
+  @if (isLogin(url)) {
     <router-outlet></router-outlet>
   } @else {
-    <div class="page-shell">
-      <div class="bg-orb orb-one"></div>
-      <div class="bg-orb orb-two"></div>
-      <div class="bg-grid"></div>
+    <div class="progress" [style.transform]="'scaleX(' + progress() + ')'"></div>
 
-      <nav>
-        <h2>
-          <a routerLink="/home" class="brand-link">
-            <img src="assets/profile.png" alt="Manikanta profile" class="brand-avatar">
-            <span>Manikanta</span>
-          </a>
-        </h2>
-        <div class="nav-actions">
-          <ul>
-            <li><a appCursorBorder routerLink="/home" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">{{ 'nav.home' | translate }}</a></li>
-            <li><a appCursorBorder routerLink="/projects" routerLinkActive="active-link">{{ 'nav.projects' | translate }}</a></li>
-            <li><a appCursorBorder routerLink="/skills" routerLinkActive="active-link">{{ 'nav.skills' | translate }}</a></li>
-            <li><a appCursorBorder routerLink="/education" routerLinkActive="active-link">{{ 'nav.education' | translate }}</a></li>
-            <li><a appCursorBorder routerLink="/home" fragment="contact">{{ 'nav.contact' | translate }}</a></li>
-          </ul>
+    <header class="topbar" [class.scrolled]="scrolled()" [class.menu-open]="menuOpen()">
+      <a routerLink="/home" class="brand" aria-label="Manikanta, home">
+        <span>MK</span><i class="brand-sq"></i>
+      </a>
 
-          <button appCursorBorder type="button" class="settings-trigger" (click)="openSettings()">
-            <span class="settings-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" focusable="false">
-                <path d="M12 8.75A3.25 3.25 0 1 0 12 15.25A3.25 3.25 0 1 0 12 8.75Z"></path>
-                <path d="M19.42 12.98A7.9 7.9 0 0 0 19.5 12A7.9 7.9 0 0 0 19.42 11.02L21.51 9.39L19.61 6.09L17.04 7.04A8.44 8.44 0 0 0 15.35 6.06L14.96 3.34H11.04L10.65 6.06A8.44 8.44 0 0 0 8.96 7.04L6.39 6.09L4.49 9.39L6.58 11.02A7.9 7.9 0 0 0 6.5 12A7.9 7.9 0 0 0 6.58 12.98L4.49 14.61L6.39 17.91L8.96 16.96A8.44 8.44 0 0 0 10.65 17.94L11.04 20.66H14.96L15.35 17.94A8.44 8.44 0 0 0 17.04 16.96L19.61 17.91L21.51 14.61L19.42 12.98Z"></path>
-              </svg>
-            </span>
-            <span class="settings-copy">
-              <span class="settings-label">{{ 'nav.settings' | translate }}</span>
-              <span class="settings-value">{{ activeThemeLabel() }}</span>
-            </span>
-          </button>
-        </div>
+      <nav class="links" aria-label="Primary">
+        <a routerLink="/home" fragment="work"><span>{{ 'nav.projects' | translate }}</span></a>
+        <a routerLink="/home" fragment="stack"><span>{{ 'nav.skills' | translate }}</span></a>
+        <a routerLink="/home" fragment="about"><span>About</span></a>
+        <a routerLink="/home" fragment="education"><span>{{ 'nav.education' | translate }}</span></a>
+        <a routerLink="/home" fragment="contact"><span>{{ 'nav.contact' | translate }}</span></a>
       </nav>
 
-      <router-outlet></router-outlet>
+      <div class="tools">
+        <a routerLink="/home" fragment="contact" class="status"><i class="dot"></i>Open to .NET roles</a>
 
-      <footer>
-        <p>{{ 'footer.copyright' | translate }}</p>
-      </footer>
+        <div class="langs" role="group" aria-label="Language">
+          @for (lang of languages; track lang.id) {
+            <button type="button" [class.on]="settingsService.settings().language === lang.id" (click)="setLanguage(lang.id)">{{ lang.label }}</button>
+          }
+        </div>
 
-      <app-settings-drawer
-        [open]="settingsService.drawerOpen()"
-        [settings]="settingsService.settings()"
-        (previewChange)="previewSettings($event)"
-        (applySettings)="applySettings($event)"
-        (resetSettings)="resetSettings()"
-        (closeDrawer)="closeSettings()"></app-settings-drawer>
+        <button type="button" class="invert" (click)="toggleInvert()" [attr.aria-pressed]="inverted()" aria-label="Invert colours">
+          <i class="half"></i><span>Invert</span>
+        </button>
+
+        <button type="button" class="burger" (click)="toggleMenu()" [attr.aria-expanded]="menuOpen()" aria-label="Menu">
+          <span>{{ menuOpen() ? 'Close' : 'Menu' }}</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="sheet" [class.open]="menuOpen()">
+      <nav>
+        <a routerLink="/home" fragment="work"><small>01</small>{{ 'nav.projects' | translate }}</a>
+        <a routerLink="/home" fragment="stack"><small>02</small>{{ 'nav.skills' | translate }}</a>
+        <a routerLink="/home" fragment="about"><small>03</small>About</a>
+        <a routerLink="/home" fragment="education"><small>04</small>{{ 'nav.education' | translate }}</a>
+        <a routerLink="/home" fragment="contact"><small>05</small>{{ 'nav.contact' | translate }}</a>
+      </nav>
     </div>
+
+    @defer (on idle) {
+      <app-particle-backdrop></app-particle-backdrop>
+    }
+
+    <main>
+      <router-outlet></router-outlet>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <div class="foot-top">
+          <p class="foot-line">Clean back-ends, reports that write themselves, and screens people enjoy using.</p>
+          <a routerLink="/home" fragment="contact" class="pill solid"><i class="sq"></i>Start a conversation</a>
+        </div>
+        <div class="wordmark" aria-hidden="true">Manikanta<span class="accent">.</span></div>
+        <div class="foot-bottom">
+          <span class="label">© {{ year }} Manikanta. All rights reserved.</span>
+          <nav class="foot-links">
+            <a routerLink="/projects" class="label">{{ 'nav.projects' | translate }}</a>
+            <a routerLink="/skills" class="label">{{ 'nav.skills' | translate }}</a>
+            <a routerLink="/education" class="label">{{ 'nav.education' | translate }}</a>
+          </nav>
+          <button type="button" class="label top-btn" (click)="backToTop()">Back to top ↑</button>
+        </div>
+      </div>
+    </footer>
   }
 }
+
+<app-fancy-cursor></app-fancy-cursor>

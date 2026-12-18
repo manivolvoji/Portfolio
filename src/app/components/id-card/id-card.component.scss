@@ -1,0 +1,40 @@
+:host {
+  display: block;
+}
+
+.portrait {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 100%;
+}
+
+.frame {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #07070c;
+  box-shadow: 0 40px 90px -40px rgba(124, 92, 255, 0.55);
+
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px var(--line);
+    pointer-events: none;
+  }
+}
+
+figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 15px;
+}

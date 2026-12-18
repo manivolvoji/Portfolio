@@ -1,31 +1,33 @@
-<section class="page-banner">
-  <div class="hero-content">
-    <span class="eyebrow">{{ 'education.eyebrow' | translate }}</span>
-    <h1>{{ 'education.title' | translate }} <span>{{ 'education.titleAccent' | translate }}</span></h1>
-    <p>{{ 'education.subtitle' | translate }}</p>
-  </div>
-</section>
+<section class="page">
+  <div class="wrap">
+    <header class="page-head">
+      <span class="label">({{ 'education.eyebrow' | translate }})</span>
+      <h1><span [appSplitText]="('education.title' | translate) + ' ' + ('education.titleAccent' | translate)"></span><span class="accent split-dot">.</span></h1>
+      <p class="lede words" [appSplitText]="'education.subtitle' | translate" splitBy="word" [splitDelay]="500"></p>
+    </header>
 
-<section class="page-section">
-  <div appCursorBorder class="timeline-item feature-card">
-    <span class="card-tag">{{ 'education.graduationTag' | translate }}</span>
-    <h3>{{ 'education.graduationTitle' | translate }}</h3>
-    <p>{{ 'education.graduationField' | translate }}</p>
-    <p>{{ 'education.graduationCollege' | translate }}</p>
-    <p>{{ 'education.graduationYear' | translate }}</p>
-  </div>
-
-  <div appCursorBorder class="timeline-item feature-card">
-    <span class="card-tag">{{ 'education.intermediateTag' | translate }}</span>
-    <h3>{{ 'education.intermediateTitle' | translate }}</h3>
-    <p>{{ 'education.intermediateCollege' | translate }}</p>
-    <p>{{ 'education.intermediateYear' | translate }}</p>
-  </div>
-
-  <div appCursorBorder class="timeline-item feature-card">
-    <span class="card-tag">{{ 'education.schoolingTag' | translate }}</span>
-    <h3>{{ 'education.schoolingTitle' | translate }}</h3>
-    <p>{{ 'education.schoolingSchool' | translate }}</p>
-    <p>{{ 'education.schoolingYear' | translate }}</p>
+    <ul class="rows">
+      <li class="row">
+        <span class="label">01</span>
+        <span class="row-title">{{ 'education.graduationTitle' | translate }}</span>
+        <span class="row-text">{{ 'education.graduationField' | translate }}<br>{{ 'education.graduationCollege' | translate }} · {{ 'education.graduationYear' | translate }}</span>
+        <span class="tag">{{ 'education.graduationTag' | translate }}</span>
+        <span></span>
+      </li>
+      <li class="row">
+        <span class="label">02</span>
+        <span class="row-title">{{ 'education.intermediateTitle' | translate }}</span>
+        <span class="row-text">{{ 'education.intermediateCollege' | translate }} · {{ 'education.intermediateYear' | translate }}</span>
+        <span class="tag">{{ 'education.intermediateTag' | translate }}</span>
+        <span></span>
+      </li>
+      <li class="row">
+        <span class="label">03</span>
+        <span class="row-title">{{ 'education.schoolingTitle' | translate }}</span>
+        <span class="row-text">{{ 'education.schoolingSchool' | translate }} · {{ 'education.schoolingYear' | translate }}</span>
+        <span class="tag">{{ 'education.schoolingTag' | translate }}</span>
+        <span></span>
+      </li>
+    </ul>
   </div>
 </section>

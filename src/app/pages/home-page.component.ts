@@ -1,12 +1,118 @@
-import { Component } from '@angular/core';
-import { TranslatePipe } from '@ngx-translate/core';
+import { AfterViewInit, Component, ElementRef, OnDestroy, signal, viewChildren } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { CursorBorderDirective } from '../directives/cursor-border.directive';
+import { TranslatePipe } from '@ngx-translate/core';
+import { ParticleHeroComponent } from '../components/particle-hero/particle-hero.component';
+import { IdCardComponent } from '../components/id-card/id-card.component';
+import { RevealDirective } from '../directives/reveal.directive';
+import { SplitTextDirective } from '../directives/split-text.directive';
+import { CONTACT, FOCUS, STACK, STACK_GROUPS, StackGroup } from '../portfolio.content';
+import { PROJECTS } from '../projects.data';
 
 @Component({
   selector: 'app-home-page',
   standalone: true,
-  imports: [RouterLink, CursorBorderDirective, TranslatePipe],
-  templateUrl: './home-page.component.html'
+  imports: [RouterLink, TranslatePipe, FormsModule, RevealDirective, SplitTextDirective, IdCardComponent, ParticleHeroComponent],
+  templateUrl: './home-page.component.html',
+  styleUrl: './home-page.component.scss'
 })
-export class HomePageComponent {}
+export class HomePageComponent implements AfterViewInit, OnDestroy {
+  protected readonly contact = CONTACT;
+  protected readonly stackGroups = STACK_GROUPS;
+  protected readonly focus = FOCUS;
+  protected readonly projects = PROJECTS;
+
+  protected readonly stats = [
+    { value: 2.7, decimals: 1, suffix: '+', label: 'Years building enterprise applications' },
+    { value: PROJECTS.length, decimals: 0, suffix: '', label: 'Featured case studies' },
+    { value: STACK.length, decimals: 0, suffix: '', label: 'Tools in the daily stack' }
+  ];
+  protected readonly statValues = signal(this.stats.map(() => '0'));
+  protected readonly clock = signal('--:--');
+  /** which particle shape the hero shows: 0 galaxy, 1 name, 2 code, 3 globe */
+  protected readonly phase = signal(0);
+
+  protected readonly reasons = ['Full-time role', 'Freelance project', 'Just saying hi'];
+  protected form = { name: '', email: '', reason: 'Full-time role', message: '' };
+  protected readonly formError = signal('');
+
+  private readonly statsEl = viewChildren<ElementRef<HTMLElement>>('statsRow');
+  private clockTimer = 0;
+  private statsObserver?: IntersectionObserver;
+  constructor() {
+    this.tickClock();
+    this.clockTimer = window.setInterval(() => this.tickClock(), 15000);
+  }
+
+  ngAfterViewInit(): void {
+    const row = this.statsEl()[0]?.nativeElement;
+    if (!row) {
+      return;
+    }
+    this.statsObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          this.countUp();
+          this.statsObserver?.disconnect();
+        }
+      },
+      { threshold: 0.3 }
+    );
+    this.statsObserver.observe(row);
+  }
+
+  protected itemsIn(group: StackGroup): string[] {
+    return STACK.filter((s) => s.group === group).map((s) => s.label);
+  }
+
+  protected pad(n: number): string {
+    return String(n).padStart(2, '0');
+  }
+
+  protected send(): void {
+    const { name, email, reason, message } = this.form;
+    if (!name.trim() || !email.trim() || !message.trim()) {
+      this.formError.set('Please add your name, email and a short message.');
+      return;
+    }
+    this.formError.set('');
+    const subject = `${reason} — from ${name.trim()}`;
+    const body = `${message.trim()}\n\n— ${name.trim()}\n${email.trim()}`;
+    window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
+
+  private tickClock(): void {
+    const time = new Intl.DateTimeFormat('en-IN', {
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+      timeZone: 'Asia/Kolkata'
+    }).format(new Date());
+    this.clock.set(time);
+  }
+
+  private countUp(): void {
+    const reduce = document.body.dataset['animations'] === 'off' || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const format = (v: number, d: number) => v.toFixed(d);
+    if (reduce) {
+      this.statValues.set(this.stats.map((s) => format(s.value, s.decimals)));
+      return;
+    }
+    const start = performance.now();
+    const duration = 1800;
+    const frame = (now: number) => {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 4);
+      this.statValues.set(this.stats.map((s) => format(s.value * eased, s.decimals)));
+      if (t < 1) {
+        requestAnimationFrame(frame);
+      }
+    };
+    requestAnimationFrame(frame);
+  }
+
+  ngOnDestroy(): void {
+    clearInterval(this.clockTimer);
+    this.statsObserver?.disconnect();
+  }
+}
