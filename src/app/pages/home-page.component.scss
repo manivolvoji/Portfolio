@@ -371,28 +371,11 @@
 }
 
 /* ================================ STACK ================================ */
-.stack {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 30px;
-
-  ul {
-    list-style: none;
-    margin: 18px 0 0;
-    padding: 0;
-  }
-
-  li {
-    padding: 10px 0;
-    border-bottom: 1px solid var(--line);
-    font-size: 17px;
-    transition: color 0.3s var(--ease), padding 0.5s var(--ease);
-  }
-
-  li:hover {
-    color: var(--accent);
-    padding-left: 8px;
-  }
+/* holds the space of the skill orbit (stage + legend) until it loads */
+.orbit-ph {
+  aspect-ratio: 16 / 10;
+  min-height: 540px;
+  max-height: 780px;
 }
 
 /* ================================ EDUCATION ================================ */
@@ -547,10 +530,6 @@
     max-width: 440px;
   }
 
-  .stack {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .row.edu {
     grid-template-columns: 1fr auto;
 
@@ -590,8 +569,9 @@
     }
   }
 
-  .stack {
-    grid-template-columns: 1fr;
+  .orbit-ph {
+    aspect-ratio: 1 / 1.75;
+    min-height: 0;
   }
 }
 

@@ -1,0 +1,248 @@
+:host {
+  display: block;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  min-height: 480px;
+  max-height: 720px;
+  margin: 0 auto;
+  isolation: isolate;
+}
+
+/* ---------- rings ---------- */
+.ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+  border-radius: 50%;
+  border: 1px dashed color-mix(in srgb, var(--c) 34%, transparent);
+  transition: border-color 0.4s var(--ease), box-shadow 0.4s var(--ease), opacity 0.4s var(--ease);
+  pointer-events: none;
+
+  &.on {
+    border-style: solid;
+    border-color: color-mix(in srgb, var(--c) 80%, transparent);
+    box-shadow: 0 0 24px color-mix(in srgb, var(--c) 28%, transparent);
+  }
+}
+
+.has-active .ring:not(.on) {
+  opacity: 0.35;
+}
+
+/* ---------- core ---------- */
+.core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 20;
+  width: clamp(92px, 11vw, 132px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-content: center;
+  text-align: center;
+  border-radius: 50%;
+  color: #fff;
+  background: radial-gradient(circle at 35% 30%, #c3b6ff, #7c5cff 45%, #3b1fa8 80%);
+  box-shadow:
+    0 0 40px rgba(124, 92, 255, 0.55),
+    0 0 110px rgba(166, 107, 255, 0.35),
+    inset -10px -14px 30px rgba(20, 0, 70, 0.45);
+
+  strong {
+    font-family: var(--font-display);
+    font-size: clamp(20px, 2.3vw, 28px);
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  small {
+    margin-top: 6px;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.8;
+  }
+}
+
+.core-glow {
+  position: absolute;
+  inset: -55%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(157, 140, 255, 0.28), transparent 62%);
+  animation: pulse 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(0.92);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+/* ---------- planets ---------- */
+.planet {
+  --depth: 1;
+  --spread: 1;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  padding: 6px 12px 6px 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--c) 55%, transparent);
+  background: color-mix(in srgb, var(--c) 14%, var(--surface));
+  box-shadow: 0 6px 22px color-mix(in srgb, var(--c) 18%, transparent);
+  opacity: calc(var(--depth) * var(--spread));
+  cursor: default;
+  will-change: transform;
+  transition:
+    background 0.3s var(--ease),
+    border-color 0.3s var(--ease),
+    box-shadow 0.3s var(--ease),
+    filter 0.3s var(--ease);
+
+  /* the little planet body in front of the name */
+  &::before {
+    content: '';
+    width: 9px;
+    height: 9px;
+    flex: none;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fff, var(--c) 60%);
+    box-shadow: 0 0 10px var(--c);
+  }
+
+  &.on {
+    opacity: 1;
+    background: color-mix(in srgb, var(--c) 30%, var(--surface));
+    border-color: var(--c);
+    box-shadow: 0 0 26px color-mix(in srgb, var(--c) 45%, transparent);
+  }
+
+  &.dim {
+    filter: grayscale(0.7);
+    opacity: calc(var(--depth) * var(--spread) * 0.35);
+  }
+}
+
+/* ---------- legend ---------- */
+.legend {
+  list-style: none;
+  margin: 26px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 16px;
+    font: inherit;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: color 0.3s var(--ease), border-color 0.3s var(--ease), background 0.3s var(--ease);
+
+    i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--c);
+      box-shadow: 0 0 8px var(--c);
+    }
+
+    span {
+      color: var(--ink);
+      opacity: 0.6;
+    }
+
+    &:hover,
+    &:focus-visible,
+    &.on {
+      color: var(--ink);
+      border-color: color-mix(in srgb, var(--c) 60%, transparent);
+      background: color-mix(in srgb, var(--c) 10%, transparent);
+      outline: none;
+    }
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- small screens: a taller stage with rounder rings ---------- */
+@media (max-width: 640px) {
+  .stage {
+    aspect-ratio: 1 / 1.45;
+    min-height: 0;
+  }
+
+  .core {
+    width: 80px;
+
+    strong {
+      font-size: 19px;
+    }
+  }
+
+  .planet {
+    padding: 4px 9px 4px 7px;
+    gap: 5px;
+    font-size: 11px;
+
+    &::before {
+      width: 7px;
+      height: 7px;
+    }
+  }
+
+  .core small {
+    font-size: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .core-glow {
+    animation: none;
+  }
+}
+
+:host-context(body[data-animations='off']) .core-glow {
+  animation: none;
+}

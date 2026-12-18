@@ -1,0 +1,59 @@
+<div class="orbit" [class.has-active]="active() !== null">
+  <div class="stage" #stage aria-hidden="true">
+    @for (g of groups(); track g.id) {
+      <div class="ring" #ring [style.--c]="g.color" [class.on]="active() === g.id"></div>
+    }
+
+    <div class="core">
+      <span class="core-glow"></span>
+      <strong>.NET</strong>
+      <small>Full stack</small>
+    </div>
+
+    @for (p of planets(); track p.key) {
+      <span
+        class="planet"
+        #planet
+        [style.--c]="p.color"
+        [class.on]="active() === p.group"
+        [class.dim]="active() !== null && active() !== p.group"
+        (pointerenter)="hover($event, p.group)"
+        (pointerleave)="hover($event, null)"
+        (click)="tap($event, p.group)"
+        >{{ p.label }}</span
+      >
+    }
+  </div>
+
+  <ul class="legend">
+    @for (g of groups(); track g.id) {
+      <li>
+        <button
+          type="button"
+          [style.--c]="g.color"
+          [class.on]="active() === g.id"
+          [attr.aria-pressed]="active() === g.id"
+          (pointerenter)="hover($event, g.id)"
+          (pointerleave)="hover($event, null)"
+          (click)="tap($event, g.id)"
+          (focus)="highlight(g.id)"
+          (blur)="highlight(null)"
+        >
+          <i></i>{{ g.label }}<span>{{ g.items.length }}</span>
+        </button>
+      </li>
+    }
+  </ul>
+
+  <!-- the same skills as plain lists, for screen readers -->
+  <div class="sr-only">
+    @for (g of groups(); track g.id) {
+      <h3>{{ g.label }}</h3>
+      <ul>
+        @for (item of g.items; track item) {
+          <li>{{ item }}</li>
+        }
+      </ul>
+    }
+  </div>
+</div>

@@ -166,18 +166,11 @@
       <h2 class="sec-title"><span appSplitText="The" splitOnView></span>&ngsp;<em appSplitText="stack" splitOnView [splitDelay]="276"></em></h2>
       <span class="label sec-count">Tools I use daily</span>
     </div>
-    <div class="stack">
-      @for (group of stackGroups; track group.id; let i = $index) {
-        <div class="stack-col reveal" appReveal [style.transition-delay]="i * 0.1 + 's'">
-          <span class="label">{{ group.label }}</span>
-          <ul>
-            @for (item of itemsIn(group.id); track item) {
-              <li>{{ item }}</li>
-            }
-          </ul>
-        </div>
-      }
-    </div>
+    @defer (on viewport; prefetch on idle) {
+      <app-skill-orbit [groups]="orbitGroups"></app-skill-orbit>
+    } @placeholder {
+      <div class="orbit-ph"></div>
+    }
   </div>
 </section>
 

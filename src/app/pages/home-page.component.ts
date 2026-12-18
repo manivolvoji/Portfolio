@@ -6,19 +6,44 @@ import { ParticleHeroComponent } from '../components/particle-hero/particle-hero
 import { IdCardComponent } from '../components/id-card/id-card.component';
 import { RevealDirective } from '../directives/reveal.directive';
 import { SplitTextDirective } from '../directives/split-text.directive';
+import { OrbitGroup, SkillOrbitComponent } from '../components/skill-orbit/skill-orbit.component';
 import { ACHIEVEMENTS, CONTACT, EXPERIENCE, FOCUS, STACK, STACK_GROUPS, StackGroup } from '../portfolio.content';
 import { PROJECTS } from '../projects.data';
+
+/** orbit colours per stack group, from the site's blue → violet → pink gradient plus a teal */
+const ORBIT_COLORS: Record<StackGroup, string> = {
+  frontend: '#ff5fcf',
+  data: '#a66bff',
+  practice: '#3fd3b6',
+  backend: '#5b8cff'
+};
+/** innermost ring first: short labels inside, the longest (backend) on the roomy outer ring */
+const ORBIT_ORDER: StackGroup[] = ['frontend', 'data', 'practice', 'backend'];
 
 @Component({
   selector: 'app-home-page',
   standalone: true,
-  imports: [RouterLink, TranslatePipe, FormsModule, RevealDirective, SplitTextDirective, IdCardComponent, ParticleHeroComponent],
+  imports: [
+    RouterLink,
+    TranslatePipe,
+    FormsModule,
+    RevealDirective,
+    SplitTextDirective,
+    IdCardComponent,
+    ParticleHeroComponent,
+    SkillOrbitComponent
+  ],
   templateUrl: './home-page.component.html',
   styleUrl: './home-page.component.scss'
 })
 export class HomePageComponent implements AfterViewInit, OnDestroy {
   protected readonly contact = CONTACT;
-  protected readonly stackGroups = STACK_GROUPS;
+  protected readonly orbitGroups: OrbitGroup[] = ORBIT_ORDER.map((id) => ({
+    id,
+    label: STACK_GROUPS.find((g) => g.id === id)?.label ?? id,
+    color: ORBIT_COLORS[id],
+    items: STACK.filter((s) => s.group === id).map((s) => s.label)
+  }));
   protected readonly focus = FOCUS;
   protected readonly projects = PROJECTS;
   protected readonly experience = EXPERIENCE;
@@ -61,10 +86,6 @@ export class HomePageComponent implements AfterViewInit, OnDestroy {
       { threshold: 0.3 }
     );
     this.statsObserver.observe(row);
-  }
-
-  protected itemsIn(group: StackGroup): string[] {
-    return STACK.filter((s) => s.group === group).map((s) => s.label);
   }
 
   protected pad(n: number): string {
