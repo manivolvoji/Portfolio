@@ -28,9 +28,9 @@ export class ProjectDetailPageComponent {
   /** particle symbol for the header, picked from the project category */
   protected readonly shape = computed<SymbolShape>(() => {
     const key = this.project()?.categoryKey ?? '';
-    if (key.endsWith('dataEngineering')) return 'database';
-    if (key.endsWith('reporting')) return 'chart';
-    if (key.endsWith('operations')) return 'helix';
+    if (key.endsWith('finance')) return 'chart';
+    if (key.endsWith('pointOfSale')) return 'database';
+    if (key.endsWith('clientWork')) return 'helix';
     return 'ring';
   });
 }

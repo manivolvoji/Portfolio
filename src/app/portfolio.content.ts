@@ -9,59 +9,71 @@ export interface StackItem {
 
 export const STACK_GROUPS: { id: StackGroup; label: string }[] = [
   { id: 'backend', label: 'Backend' },
-  { id: 'data', label: 'Data & Reporting' },
+  { id: 'data', label: 'Databases' },
   { id: 'frontend', label: 'Frontend' },
-  { id: 'practice', label: 'Practice & Tools' }
+  { id: 'practice', label: 'Tools & Practice' }
 ];
 
 export const STACK: StackItem[] = [
-  { label: 'ASP.NET', group: 'backend' },
-  { label: '.NET Core', group: 'backend' },
   { label: 'C#', group: 'backend' },
-  { label: 'ASP.NET MVC', group: 'backend' },
-  { label: 'Web Forms', group: 'backend' },
-  { label: 'REST APIs', group: 'backend' },
+  { label: '.NET Core', group: 'backend' },
+  { label: 'ASP.NET Core', group: 'backend' },
+  { label: 'ASP.NET Core Web API', group: 'backend' },
+  { label: 'RESTful APIs', group: 'backend' },
+  { label: 'LINQ', group: 'backend' },
   { label: 'SQL Server', group: 'data' },
+  { label: 'PostgreSQL', group: 'data' },
+  { label: 'MySQL', group: 'data' },
   { label: 'Stored Procedures', group: 'data' },
-  { label: 'Table-Valued Params', group: 'data' },
-  { label: 'EPPlus', group: 'data' },
-  { label: 'Excel Reporting', group: 'data' },
-  { label: 'Bulk Data', group: 'data' },
+  { label: 'Query Optimization', group: 'data' },
   { label: 'Angular', group: 'frontend' },
   { label: 'TypeScript', group: 'frontend' },
-  { label: 'JavaScript', group: 'frontend' },
   { label: 'HTML', group: 'frontend' },
   { label: 'CSS', group: 'frontend' },
-  { label: 'Bootstrap', group: 'frontend' },
-  { label: 'MVC Pattern', group: 'practice' },
-  { label: 'Clean Architecture', group: 'practice' },
   { label: 'Git', group: 'practice' },
-  { label: 'Validation', group: 'practice' }
+  { label: 'End-to-end features', group: 'practice' },
+  { label: 'Defect fixing', group: 'practice' },
+  { label: 'API & DB coordination', group: 'practice' }
 ];
 
 export const FOCUS = [
   {
-    title: 'Backend Architecture',
-    body: 'ASP.NET and C# services with clear layers, so business rules stay readable and easy to change.'
-  },
-  {
-    title: 'Bulk Data Processing',
-    body: 'Table-valued parameters and stored procedures that move large datasets quickly and safely.'
-  },
-  {
-    title: 'Dynamic Reporting',
-    body: 'Trial Balance and P&L reports generated with EPPlus, formatted and ready for finance teams.'
+    title: 'REST APIs',
+    body: 'RESTful APIs in C# with .NET Core and ASP.NET Core Web API for Finance and point-of-sale applications.'
   },
   {
     title: 'Angular Frontends',
-    body: 'Practical, fast interfaces for business users who live in data-entry screens all day.'
+    body: 'Angular features connected to backend APIs, so a workflow runs from the screen through the API to the database.'
+  },
+  {
+    title: 'Database Work',
+    body: 'Database objects, queries and stored procedures, written and optimized across SQL Server, PostgreSQL and MySQL.'
+  },
+  {
+    title: 'End-to-End Modules',
+    body: 'Whole modules delivered on my own, like the Finance module: its features, database logic and APIs.'
   }
 ];
 
-export const HERO_FOCUS = ['ASP.NET & MVC', 'C# / .NET Core', 'Angular', 'SQL Server', 'Bulk Data & Reports'];
+export const EXPERIENCE = [
+  {
+    period: 'Sep 2023 – Present',
+    role: '.NET Developer',
+    company: 'Revalsys Technologies',
+    summary: 'Finance and RevalPOS business applications, plus VST, IIB, Fossile, Belstar and a hotel website.',
+    tag: 'Full stack'
+  }
+];
+
+export const ACHIEVEMENTS = [
+  { title: 'Best Employee', body: 'Best Employee award for Finance website creation at Revalsys Technologies.' },
+  { title: 'Finance Module', body: 'Completed the full Finance module independently.' }
+];
 
 export const CONTACT = {
   email: 'manivolvoji@gmail.com',
   phone: '8096094718',
-  phoneDisplay: '+91 80960 94718'
+  phoneDisplay: '+91 80960 94718',
+  location: 'Hyderabad, Telangana, India',
+  noticePeriod: '2 months'
 };

@@ -12,17 +12,17 @@ import { SplitTextDirective } from '../directives/split-text.directive';
 })
 export class SkillsPageComponent {
   protected readonly skillCards = [
-    { categoryKey: 'skills.categories.backend', label: 'ASP.NET' },
-    { categoryKey: 'skills.categories.framework', label: '.NET Core' },
     { categoryKey: 'skills.categories.language', label: 'C#' },
+    { categoryKey: 'skills.categories.framework', label: '.NET Core' },
+    { categoryKey: 'skills.categories.backend', label: 'ASP.NET Core' },
+    { categoryKey: 'skills.categories.api', label: 'ASP.NET Core Web API' },
+    { categoryKey: 'skills.categories.api', label: 'RESTful APIs' },
+    { categoryKey: 'skills.categories.queries', label: 'LINQ' },
     { categoryKey: 'skills.categories.frontend', label: 'Angular' },
     { categoryKey: 'skills.categories.database', label: 'SQL Server' },
-    { categoryKey: 'skills.categories.markup', label: 'HTML' },
-    { categoryKey: 'skills.categories.styling', label: 'CSS' },
-    { categoryKey: 'skills.categories.scripting', label: 'JavaScript' },
-    { categoryKey: 'skills.categories.ui', label: 'Bootstrap' },
-    { categoryKey: 'skills.categories.pattern', label: 'MVC' },
+    { categoryKey: 'skills.categories.database', label: 'PostgreSQL' },
+    { categoryKey: 'skills.categories.database', label: 'MySQL' },
     { categoryKey: 'skills.categories.databaseLogic', label: 'Stored Procedures' },
-    { categoryKey: 'skills.categories.reports', label: 'EPPlus' }
+    { categoryKey: 'skills.categories.tools', label: 'Git' }
   ];
 }

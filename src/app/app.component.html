@@ -10,6 +10,7 @@
       </a>
 
       <nav class="links" aria-label="Primary">
+        <a routerLink="/home" fragment="experience"><span>Experience</span></a>
         <a routerLink="/home" fragment="work"><span>{{ 'nav.projects' | translate }}</span></a>
         <a routerLink="/home" fragment="stack"><span>{{ 'nav.skills' | translate }}</span></a>
         <a routerLink="/home" fragment="about"><span>About</span></a>
@@ -38,11 +39,12 @@
 
     <div class="sheet" [class.open]="menuOpen()">
       <nav>
-        <a routerLink="/home" fragment="work"><small>01</small>{{ 'nav.projects' | translate }}</a>
-        <a routerLink="/home" fragment="stack"><small>02</small>{{ 'nav.skills' | translate }}</a>
-        <a routerLink="/home" fragment="about"><small>03</small>About</a>
-        <a routerLink="/home" fragment="education"><small>04</small>{{ 'nav.education' | translate }}</a>
-        <a routerLink="/home" fragment="contact"><small>05</small>{{ 'nav.contact' | translate }}</a>
+        <a routerLink="/home" fragment="experience"><small>01</small>Experience</a>
+        <a routerLink="/home" fragment="work"><small>02</small>{{ 'nav.projects' | translate }}</a>
+        <a routerLink="/home" fragment="stack"><small>03</small>{{ 'nav.skills' | translate }}</a>
+        <a routerLink="/home" fragment="about"><small>04</small>About</a>
+        <a routerLink="/home" fragment="education"><small>05</small>{{ 'nav.education' | translate }}</a>
+        <a routerLink="/home" fragment="contact"><small>06</small>{{ 'nav.contact' | translate }}</a>
       </nav>
     </div>
 
@@ -57,7 +59,7 @@
     <footer class="footer">
       <div class="wrap">
         <div class="foot-top">
-          <p class="foot-line">Clean back-ends, reports that write themselves, and screens people enjoy using.</p>
+          <p class="foot-line">Stored procedures, REST APIs and Angular screens, built end to end.</p>
           <a routerLink="/home" fragment="contact" class="pill solid"><i class="sq"></i>Start a conversation</a>
         </div>
         <div class="wordmark" aria-hidden="true">Manikanta<span class="accent">.</span></div>

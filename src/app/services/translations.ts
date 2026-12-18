@@ -46,7 +46,7 @@ export const TRANSLATIONS = {
       eyebrow: 'Available for .NET Full Stack Opportunities',
       greeting: "Hi, I'm",
       role: '.NET Full Stack Developer',
-      tagline: 'Building scalable applications with ASP.NET, Angular & SQL Server',
+      tagline: 'Building business applications with ASP.NET Core, Angular & SQL Server',
       viewProjects: 'View Projects',
       viewSkills: 'View Skills',
       education: 'Education',
@@ -56,10 +56,10 @@ export const TRANSLATIONS = {
       profileTag: 'Profile',
       aboutTitle: 'About Me',
       aboutBody:
-        '2.7+ years of experience in developing enterprise applications using ASP.NET, MVC, Angular, and SQL Server. Skilled in bulk data processing and dynamic reporting systems.',
+        '3.5 years at Revalsys Technologies building business applications with C#, ASP.NET Core Web API and Angular on SQL Server, PostgreSQL and MySQL. I work across the whole stack, from stored procedures and REST APIs to Angular screens.',
       focusTitle: 'What I Focus On',
       focusBody:
-        'Clean backend architecture, dynamic reporting systems, and practical user experiences for business applications.',
+        'I delivered the Finance module independently and was recognized as Best Employee for the Finance website.',
       contactTag: 'Get In Touch',
       contactTitle: 'Contact',
       email: 'Email',
@@ -69,7 +69,7 @@ export const TRANSLATIONS = {
       eyebrow: 'Case Studies',
       title: 'My',
       titleAccent: 'Projects',
-      subtitle: 'Solutions focused on enterprise workflows, automation, and reliable full stack development.',
+      subtitle: 'Business applications I build and maintain at Revalsys Technologies.',
       cta: 'View full details',
       back: 'Back To Projects',
       notFoundTag: 'Not Found',
@@ -103,27 +103,25 @@ export const TRANSLATIONS = {
         ui: 'UI',
         pattern: 'Pattern',
         databaseLogic: 'Database Logic',
-        reports: 'Reports'
+        reports: 'Reports',
+        api: 'API',
+        queries: 'Queries',
+        tools: 'Tools'
       }
     },
     education: {
-      eyebrow: 'Academic Journey',
+      eyebrow: 'Education & Training',
       title: 'My',
       titleAccent: 'Education',
-      subtitle: 'Academic background and the foundation behind my software development journey.',
+      subtitle: 'The degree and the training behind my .NET full stack career.',
       graduationTag: 'Graduation',
-      graduationTitle: "Bachelor's Degree",
-      graduationField: 'Computer Science / Related Field',
-      graduationCollege: 'College Name',
-      graduationYear: 'Year of Graduation',
-      intermediateTag: 'Intermediate',
-      intermediateTitle: 'Intermediate',
-      intermediateCollege: 'Board / College Name',
-      intermediateYear: 'Year of Completion',
-      schoolingTag: 'Schooling',
-      schoolingTitle: 'SSC',
-      schoolingSchool: 'School Name',
-      schoolingYear: 'Year of Completion'
+      graduationTitle: 'B.Sc. Computers',
+      graduationCollege: 'Aurora Degree College',
+      graduationYear: '2018 – 2021',
+      trainingTag: 'Training',
+      trainingTitle: '.NET Full Stack Training',
+      trainingInstitute: 'Sathya Technologies',
+      trainingYear: 'Course'
     },
     login: {
       badge: 'Angular Portfolio Access',
@@ -148,74 +146,58 @@ export const TRANSLATIONS = {
     },
     projectData: {
       categories: {
-        dataEngineering: 'Data Engineering',
-        reporting: 'Reporting',
-        operations: 'Operations'
+        finance: 'Finance',
+        pointOfSale: 'Point of Sale',
+        clientWork: 'Client Work'
       },
-      bulkDataTransferSystem: {
-        title: 'Bulk Data Transfer System',
+      financeModule: {
+        title: 'Finance Module',
         summary:
-          'Designed a high-performance migration flow using table-valued parameters and stored procedures to process large volumes of data efficiently.',
+          'Built the complete Finance module on my own at Revalsys Technologies: its application features and the database and API work behind them.',
         overview:
-          'This project focused on moving large business datasets from source systems into SQL Server with speed, accuracy, and reduced manual work. The main goal was to avoid slow row-by-row inserts and create a reliable bulk upload process for enterprise data operations.',
+          'The Finance module is one of the business applications at Revalsys Technologies. I delivered it independently, end to end: the Angular screens, the ASP.NET Core Web APIs and the database logic behind them.',
         role:
-          'Designed backend processing flow, optimized SQL operations, and supported end-to-end bulk import execution for enterprise usage.',
+          'Sole developer on the module, responsible for the application features, the REST APIs and the stored procedures and queries.',
         outcome:
-          'The solution delivered faster and more stable enterprise data migration, helping reduce manual effort and improving operational confidence for bulk uploads.',
+          'Recognized as Best Employee at Revalsys Technologies for creating the Finance website.',
         highlights: {
-          one: 'Implemented table-valued parameter based bulk insert workflows.',
-          two: 'Reduced processing time compared to traditional row-level inserts.',
-          three: 'Added validation checks before committing large datasets.',
-          four: 'Improved reliability for repeated migration activities.'
-        },
-        challenges: {
-          one: 'Handling large data volumes without performance degradation.',
-          two: 'Maintaining transaction safety for partial or invalid uploads.',
-          three: 'Ensuring the process was reusable for different datasets.'
+          one: 'Delivered the whole module independently: application features, database logic and APIs.',
+          two: 'Built RESTful APIs in C# with .NET Core and ASP.NET Core Web API.',
+          three: 'Developed the Angular screens and connected them to the backend APIs.',
+          four: 'Wrote and optimized the database objects, queries and stored procedures behind it.'
         }
       },
-      financeReportGenerator: {
-        title: 'Finance Report Generator',
+      revalPos: {
+        title: 'RevalPOS',
         summary:
-          'Built automated Excel-based reports with EPPlus for Trial Balance and Profit & Loss reporting, reducing manual reporting effort.',
+          'Point-of-sale business application: POS features integrated with backend APIs, with the database functionality that supports them.',
         overview:
-          'This reporting system was created to automate finance document generation and reduce dependency on manual spreadsheet preparation. It generated structured Excel outputs for core business reports with consistent formatting and accurate calculations.',
+          'RevalPOS is a point-of-sale business application at Revalsys Technologies. I develop POS features, integrate them with backend APIs and build the database functionality behind them.',
         role:
-          'Built reporting logic, generated Excel outputs using EPPlus, and aligned report content with business reporting requirements.',
+          'Full stack developer on POS features, working across Angular, ASP.NET Core Web API and the database.',
         outcome:
-          'The project improved reporting efficiency, reduced repetitive manual work, and produced cleaner, business-ready Excel documents on demand.',
+          'POS workflows that run completely, from the screen through the API to the database.',
         highlights: {
-          one: 'Generated Trial Balance and Profit & Loss reports automatically.',
-          two: 'Applied structured Excel formatting and reusable templates.',
-          three: 'Reduced manual report preparation time for finance teams.',
-          four: 'Improved consistency and repeatability of monthly reporting.'
-        },
-        challenges: {
-          one: 'Handling large financial datasets with proper grouping and totals.',
-          two: 'Matching output format expectations from business users.',
-          three: 'Keeping report generation fast and dependable.'
+          one: 'Developed POS features and integrated them with backend APIs.',
+          two: 'Built and maintained RESTful APIs in C# with ASP.NET Core Web API.',
+          three: 'Built the supporting database functionality, queries and stored procedures.',
+          four: 'Fixed defects and improved existing features.'
         }
       },
-      farmerManagementSystem: {
-        title: 'Farmer Management System',
+      clientApps: {
+        title: 'Client Applications',
         summary:
-          'Developed dynamic data entry and record management screens using ASP.NET Web Forms for handling operational workflows.',
+          'Development and ongoing maintenance across VST, IIB, Fossile, Belstar and a hotel website.',
         overview:
-          'This system supported operational data entry, tracking, and record maintenance for farmer-related workflows. The goal was to make daily operations easier through guided forms, stored records, and efficient data updates.',
+          'Alongside Finance and RevalPOS, I contribute to client applications at Revalsys Technologies: VST, IIB, Fossile, Belstar and a hotel website.',
         role:
-          'Developed data entry modules, integrated backend storage, and supported dynamic form behavior for day-to-day business operations.',
+          'Developer on new work and ongoing maintenance across these applications.',
         outcome:
-          'The final system made data entry more manageable, improved record visibility, and supported smoother operational processes for business users.',
+          'Ongoing development and maintenance that keeps these client applications running and improving.',
         highlights: {
-          one: 'Created dynamic forms for structured operational data entry.',
-          two: 'Enabled record maintenance and update workflows.',
-          three: 'Improved usability for repetitive business data handling.',
-          four: 'Supported organized storage and retrieval of farmer records.'
-        },
-        challenges: {
-          one: 'Designing forms that stayed simple for frequent users.',
-          two: 'Managing validation and record updates without breaking workflow.',
-          three: 'Keeping the system flexible for changing operational requirements.'
+          one: 'Contributed to development of the VST, IIB, Fossile and Belstar applications and a hotel website.',
+          two: 'Fixed defects and improved existing features.',
+          three: 'Coordinated database and API changes with the team.'
         }
       }
     }
@@ -267,7 +249,7 @@ export const TRANSLATIONS = {
       eyebrow: '.NET ఫుల్ స్టాక్ అవకాశాలకు అందుబాటులో ఉన్నాను',
       greeting: 'హాయ్, నేను',
       role: '.NET ఫుల్ స్టాక్ డెవలపర్',
-      tagline: 'ASP.NET, Angular మరియు SQL Server తో స్కేలబుల్ అప్లికేషన్లు నిర్మిస్తున్నాను',
+      tagline: 'ASP.NET Core, Angular మరియు SQL Server తో business applications నిర్మిస్తున్నాను',
       viewProjects: 'ప్రాజెక్టులు చూడండి',
       viewSkills: 'నైపుణ్యాలు చూడండి',
       education: 'విద్య',
@@ -277,10 +259,10 @@ export const TRANSLATIONS = {
       profileTag: 'ప్రొఫైల్',
       aboutTitle: 'నా గురించి',
       aboutBody:
-        'ASP.NET, MVC, Angular మరియు SQL Server తో ఎంటర్‌ప్రైజ్ అప్లికేషన్లు అభివృద్ధి చేయడంలో 2.7+ సంవత్సరాల అనుభవం ఉంది. bulk data processing మరియు dynamic reporting systems లో నైపుణ్యం ఉంది.',
+        'Revalsys Technologies లో 3.5 సంవత్సరాలుగా C#, ASP.NET Core Web API మరియు Angular తో SQL Server, PostgreSQL, MySQL పై business applications నిర్మిస్తున్నాను. stored procedures, REST APIs నుండి Angular screens వరకు పూర్తి stack లో పని చేస్తాను.',
       focusTitle: 'నేను దృష్టి పెట్టేది',
       focusBody:
-        'శుభ్రమైన backend architecture, dynamic reporting systems, మరియు business applications కోసం ఉపయోగకరమైన user experiences.',
+        'Finance module ను స్వతంత్రంగా అందించాను, Finance website కోసం Best Employee గా గుర్తింపు పొందాను.',
       contactTag: 'సంప్రదించండి',
       contactTitle: 'కాంటాక్ట్',
       email: 'ఇమెయిల్',
@@ -290,7 +272,7 @@ export const TRANSLATIONS = {
       eyebrow: 'కేస్ స్టడీస్',
       title: 'నా',
       titleAccent: 'ప్రాజెక్టులు',
-      subtitle: 'ఎంటర్‌ప్రైజ్ వర్క్‌ఫ్లోలు, ఆటోమేషన్ మరియు నమ్మకమైన full stack development పై దృష్టి పెట్టిన పరిష్కారాలు.',
+      subtitle: 'Revalsys Technologies లో నేను నిర్మించి, నిర్వహిస్తున్న business applications.',
       cta: 'పూర్తి వివరాలు చూడండి',
       back: 'ప్రాజెక్టులకు తిరిగి వెళ్ళండి',
       notFoundTag: 'కనబడలేదు',
@@ -324,27 +306,25 @@ export const TRANSLATIONS = {
         ui: 'యుఐ',
         pattern: 'ప్యాటర్న్',
         databaseLogic: 'డేటాబేస్ లాజిక్',
-        reports: 'రిపోర్ట్స్'
+        reports: 'రిపోర్ట్స్',
+        api: 'API',
+        queries: 'క్వెరీలు',
+        tools: 'టూల్స్'
       }
     },
     education: {
-      eyebrow: 'అకాడెమిక్ ప్రయాణం',
+      eyebrow: 'విద్య & శిక్షణ',
       title: 'నా',
       titleAccent: 'విద్య',
-      subtitle: 'నా software development ప్రయాణానికి పునాది అయిన అకాడెమిక్ నేపథ్యం.',
+      subtitle: 'నా .NET full stack కెరీర్‌కు పునాది అయిన డిగ్రీ మరియు శిక్షణ.',
       graduationTag: 'గ్రాడ్యుయేషన్',
-      graduationTitle: 'బ్యాచిలర్స్ డిగ్రీ',
-      graduationField: 'కంప్యూటర్ సైన్స్ / సంబంధిత విభాగం',
-      graduationCollege: 'కళాశాల పేరు',
-      graduationYear: 'పూర్తి చేసిన సంవత్సరం',
-      intermediateTag: 'ఇంటర్మీడియట్',
-      intermediateTitle: 'ఇంటర్మీడియట్',
-      intermediateCollege: 'బోర్డు / కళాశాల పేరు',
-      intermediateYear: 'పూర్తి చేసిన సంవత్సరం',
-      schoolingTag: 'స్కూలింగ్',
-      schoolingTitle: 'SSC',
-      schoolingSchool: 'పాఠశాల పేరు',
-      schoolingYear: 'పూర్తి చేసిన సంవత్సరం'
+      graduationTitle: 'B.Sc. కంప్యూటర్స్',
+      graduationCollege: 'అరోరా డిగ్రీ కళాశాల',
+      graduationYear: '2018 – 2021',
+      trainingTag: 'శిక్షణ',
+      trainingTitle: '.NET ఫుల్ స్టాక్ శిక్షణ',
+      trainingInstitute: 'సత్య టెక్నాలజీస్',
+      trainingYear: 'కోర్సు'
     },
     login: {
       badge: 'Angular పోర్ట్‌ఫోలియో యాక్సెస్',
@@ -369,74 +349,58 @@ export const TRANSLATIONS = {
     },
     projectData: {
       categories: {
-        dataEngineering: 'డేటా ఇంజినీరింగ్',
-        reporting: 'రిపోర్టింగ్',
-        operations: 'ఆపరేషన్స్'
+        finance: 'ఫైనాన్స్',
+        pointOfSale: 'పాయింట్ ఆఫ్ సేల్',
+        clientWork: 'క్లయింట్ వర్క్'
       },
-      bulkDataTransferSystem: {
-        title: 'బల్క్ డేటా ట్రాన్స్‌ఫర్ సిస్టమ్',
+      financeModule: {
+        title: 'ఫైనాన్స్ మాడ్యూల్',
         summary:
-          'table-valued parameters మరియు stored procedures ఉపయోగించి పెద్ద మొత్తంలో డేటాను సమర్థవంతంగా ప్రాసెస్ చేసే high-performance migration flow రూపొందించాను.',
+          'Revalsys Technologies లో పూర్తి Finance module ను ఒంటరిగా నిర్మించాను: application features మరియు వాటి వెనుక ఉన్న database, API పని.',
         overview:
-          'ఈ ప్రాజెక్ట్ source systems నుండి SQL Server లోకి పెద్ద business datasets ను వేగంగా, ఖచ్చితంగా, తక్కువ manual work తో తరలించడంపై దృష్టి పెట్టింది. row-by-row inserts వల్ల వచ్చే slowdowns ను తప్పించి, enterprise data operations కోసం నమ్మకమైన bulk upload process రూపొందించడం ప్రధాన లక్ష్యం.',
+          'Finance module అనేది Revalsys Technologies లోని business applications లో ఒకటి. దీన్ని నేను స్వతంత్రంగా, end to end అందించాను: Angular screens, ASP.NET Core Web APIs మరియు వాటి వెనుక ఉన్న database logic.',
         role:
-          'backend processing flow రూపొందించాను, SQL operations optimize చేశాను, మరియు enterprise usage కోసం end-to-end bulk import execution కు support ఇచ్చాను.',
+          'ఈ module కు ఏకైక developer; application features, REST APIs మరియు stored procedures, queries బాధ్యత నాదే.',
         outcome:
-          'ఈ పరిష్కారం వేగవంతమైన మరియు స్థిరమైన enterprise data migration ను అందించింది; manual effort తగ్గి bulk uploads పై operational confidence పెరిగింది.',
+          'Finance website రూపొందించినందుకు Revalsys Technologies లో Best Employee గా గుర్తింపు పొందాను.',
         highlights: {
-          one: 'table-valued parameter ఆధారిత bulk insert workflows అమలు చేశాను.',
-          two: 'సాంప్రదాయ row-level inserts తో పోలిస్తే processing time తగ్గింది.',
-          three: 'పెద్ద datasets commit చేయడానికి ముందు validation checks జోడించాను.',
-          four: 'పునరావృత migration activities కోసం reliability మెరుగుపరిచాను.'
-        },
-        challenges: {
-          one: 'performance తగ్గకుండా పెద్ద data volumes ను handle చేయడం.',
-          two: 'partial లేదా invalid uploads కోసం transaction safety ను నిలబెట్టడం.',
-          three: 'వేర్వేరు datasets కు process reusable గా ఉండేలా చూడడం.'
+          one: 'పూర్తి module ను స్వతంత్రంగా అందించాను: application features, database logic మరియు APIs.',
+          two: '.NET Core మరియు ASP.NET Core Web API తో C# లో RESTful APIs నిర్మించాను.',
+          three: 'Angular screens అభివృద్ధి చేసి వాటిని backend APIs కు కనెక్ట్ చేశాను.',
+          four: 'దీని వెనుక ఉన్న database objects, queries మరియు stored procedures రాసి optimize చేశాను.'
         }
       },
-      financeReportGenerator: {
-        title: 'ఫైనాన్స్ రిపోర్ట్ జనరేటర్',
+      revalPos: {
+        title: 'RevalPOS',
         summary:
-          'EPPlus తో Trial Balance మరియు Profit & Loss కోసం automated Excel reports రూపొందించి, manual reporting effort ను తగ్గించాను.',
+          'పాయింట్-ఆఫ్-సేల్ business application: backend APIs తో integrate చేసిన POS features మరియు వాటికి అవసరమైన database functionality.',
         overview:
-          'ఈ reporting system finance documents generation ను automate చేసి, manual spreadsheet preparation పై dependency తగ్గించడానికి నిర్మించబడింది. consistent formatting మరియు accurate calculations తో core business reports కోసం structured Excel outputs ను తయారు చేసింది.',
+          'RevalPOS అనేది Revalsys Technologies లోని పాయింట్-ఆఫ్-సేల్ business application. POS features అభివృద్ధి చేసి, వాటిని backend APIs తో integrate చేసి, వాటి వెనుక database functionality నిర్మిస్తాను.',
         role:
-          'reporting logic రూపొందించాను, EPPlus ఉపయోగించి Excel outputs తయారు చేశాను, మరియు business reporting requirements కు అనుగుణంగా report content ను సర్దుబాటు చేశాను.',
+          'POS features పై full stack developer; Angular, ASP.NET Core Web API మరియు database అంతటా పని చేస్తాను.',
         outcome:
-          'ఈ ప్రాజెక్ట్ reporting efficiency ను మెరుగుపరచి, repetitive manual work ను తగ్గించి, అవసరమైనప్పుడు cleaner business-ready Excel documents ను అందించింది.',
+          'screen నుండి API ద్వారా database వరకు పూర్తిగా నడిచే POS workflows.',
         highlights: {
-          one: 'Trial Balance మరియు Profit & Loss reports ను ఆటోమేటిక్‌గా రూపొందించింది.',
-          two: 'structured Excel formatting మరియు reusable templates ను అమలు చేసింది.',
-          three: 'finance teams కోసం manual report preparation time ను తగ్గించింది.',
-          four: 'monthly reporting consistency మరియు repeatability ను మెరుగుపరిచింది.'
-        },
-        challenges: {
-          one: 'proper grouping మరియు totals తో పెద్ద financial datasets ను handle చేయడం.',
-          two: 'business users ఆశించిన output format కు సరిపోవడం.',
-          three: 'report generation వేగంగా మరియు నమ్మకంగా ఉండేలా చూడడం.'
+          one: 'POS features అభివృద్ధి చేసి వాటిని backend APIs తో integrate చేశాను.',
+          two: 'ASP.NET Core Web API తో C# లో RESTful APIs నిర్మించి నిర్వహించాను.',
+          three: 'అవసరమైన database functionality, queries మరియు stored procedures నిర్మించాను.',
+          four: 'defects సరిచేసి ఉన్న features ను మెరుగుపరిచాను.'
         }
       },
-      farmerManagementSystem: {
-        title: 'ఫార్మర్ మేనేజ్‌మెంట్ సిస్టమ్',
+      clientApps: {
+        title: 'క్లయింట్ అప్లికేషన్లు',
         summary:
-          'operational workflows ను handle చేయడానికి ASP.NET Web Forms తో dynamic data entry మరియు record management screens అభివృద్ధి చేశాను.',
+          'VST, IIB, Fossile, Belstar మరియు ఒక hotel website లలో development మరియు నిరంతర maintenance.',
         overview:
-          'ఈ system farmer-related workflows కోసం operational data entry, tracking మరియు record maintenance ను support చేసింది. guided forms, stored records మరియు efficient data updates ద్వారా daily operations ను సులభతరం చేయడం లక్ష్యం.',
+          'Finance మరియు RevalPOS తో పాటు, Revalsys Technologies లో client applications కు సహకరిస్తాను: VST, IIB, Fossile, Belstar మరియు ఒక hotel website.',
         role:
-          'data entry modules అభివృద్ధి చేశాను, backend storage integrate చేశాను, మరియు day-to-day business operations కోసం dynamic form behavior కు support ఇచ్చాను.',
+          'ఈ applications లో కొత్త పని మరియు నిరంతర maintenance పై developer.',
         outcome:
-          'చివరి system data entry ను మరింత సులభతరం చేసి, record visibility ను మెరుగుపరచి, business users కోసం smoother operational processes ను అందించింది.',
+          'ఈ client applications నడుస్తూ, మెరుగుపడుతూ ఉండేలా నిరంతర development మరియు maintenance.',
         highlights: {
-          one: 'structured operational data entry కోసం dynamic forms రూపొందించాను.',
-          two: 'record maintenance మరియు update workflows ను enabled చేశాను.',
-          three: 'repetitive business data handling కోసం usability ను మెరుగుపరిచాను.',
-          four: 'farmer records యొక్క organized storage మరియు retrieval కు support ఇచ్చాను.'
-        },
-        challenges: {
-          one: 'frequent users కోసం forms సులభంగా ఉండేలా design చేయడం.',
-          two: 'workflow కు భంగం కలగకుండా validation మరియు record updates ను manage చేయడం.',
-          three: 'changing operational requirements కోసం system flexible గా ఉండేలా ఉంచడం.'
+          one: 'VST, IIB, Fossile, Belstar applications మరియు ఒక hotel website development కు సహకరించాను.',
+          two: 'defects సరిచేసి ఉన్న features ను మెరుగుపరిచాను.',
+          three: 'database మరియు API మార్పులను team తో సమన్వయం చేశాను.'
         }
       }
     }
@@ -488,7 +452,7 @@ export const TRANSLATIONS = {
       eyebrow: '.NET फुल स्टैक अवसरों के लिए उपलब्ध',
       greeting: 'नमस्ते, मैं',
       role: '.NET फुल स्टैक डेवलपर',
-      tagline: 'ASP.NET, Angular और SQL Server के साथ scalable applications बना रहा हूँ',
+      tagline: 'ASP.NET Core, Angular और SQL Server के साथ business applications बना रहा हूँ',
       viewProjects: 'प्रोजेक्ट्स देखें',
       viewSkills: 'स्किल्स देखें',
       education: 'शिक्षा',
@@ -498,10 +462,10 @@ export const TRANSLATIONS = {
       profileTag: 'प्रोफाइल',
       aboutTitle: 'मेरे बारे में',
       aboutBody:
-        'ASP.NET, MVC, Angular और SQL Server का उपयोग करके enterprise applications विकसित करने का 2.7+ वर्षों का अनुभव। bulk data processing और dynamic reporting systems में दक्षता।',
+        'Revalsys Technologies में 3.5 वर्षों से C#, ASP.NET Core Web API और Angular के साथ SQL Server, PostgreSQL और MySQL पर business applications बना रहा हूँ। stored procedures और REST APIs से लेकर Angular screens तक पूरे stack पर काम करता हूँ।',
       focusTitle: 'मेरा फोकस',
       focusBody:
-        'साफ backend architecture, dynamic reporting systems, और business applications के लिए व्यावहारिक user experiences.',
+        'Finance module स्वतंत्र रूप से पूरा किया और Finance website के लिए Best Employee के रूप में सम्मानित हुआ।',
       contactTag: 'संपर्क करें',
       contactTitle: 'संपर्क',
       email: 'ईमेल',
@@ -511,7 +475,7 @@ export const TRANSLATIONS = {
       eyebrow: 'केस स्टडीज़',
       title: 'मेरे',
       titleAccent: 'प्रोजेक्ट्स',
-      subtitle: 'enterprise workflows, automation और reliable full stack development पर केंद्रित समाधान।',
+      subtitle: 'Revalsys Technologies में मेरे द्वारा बनाए और maintain किए जा रहे business applications।',
       cta: 'पूरा विवरण देखें',
       back: 'प्रोजेक्ट्स पर वापस जाएँ',
       notFoundTag: 'नहीं मिला',
@@ -545,27 +509,25 @@ export const TRANSLATIONS = {
         ui: 'यूआई',
         pattern: 'पैटर्न',
         databaseLogic: 'डेटाबेस लॉजिक',
-        reports: 'रिपोर्ट्स'
+        reports: 'रिपोर्ट्स',
+        api: 'API',
+        queries: 'क्वेरीज़',
+        tools: 'टूल्स'
       }
     },
     education: {
-      eyebrow: 'शैक्षणिक यात्रा',
+      eyebrow: 'शिक्षा और प्रशिक्षण',
       title: 'मेरी',
       titleAccent: 'शिक्षा',
-      subtitle: 'मेरी software development journey की नींव रखने वाला शैक्षणिक आधार।',
+      subtitle: 'मेरे .NET full stack करियर के पीछे की डिग्री और प्रशिक्षण।',
       graduationTag: 'ग्रेजुएशन',
-      graduationTitle: 'बैचलर्स डिग्री',
-      graduationField: 'कंप्यूटर साइंस / संबंधित क्षेत्र',
-      graduationCollege: 'कॉलेज का नाम',
-      graduationYear: 'ग्रेजुएशन वर्ष',
-      intermediateTag: 'इंटरमीडिएट',
-      intermediateTitle: 'इंटरमीडिएट',
-      intermediateCollege: 'बोर्ड / कॉलेज का नाम',
-      intermediateYear: 'पूर्णता वर्ष',
-      schoolingTag: 'स्कूलिंग',
-      schoolingTitle: 'SSC',
-      schoolingSchool: 'स्कूल का नाम',
-      schoolingYear: 'पूर्णता वर्ष'
+      graduationTitle: 'B.Sc. कंप्यूटर्स',
+      graduationCollege: 'ऑरोरा डिग्री कॉलेज',
+      graduationYear: '2018 – 2021',
+      trainingTag: 'प्रशिक्षण',
+      trainingTitle: '.NET फुल स्टैक ट्रेनिंग',
+      trainingInstitute: 'सत्या टेक्नोलॉजीज़',
+      trainingYear: 'कोर्स'
     },
     login: {
       badge: 'Angular पोर्टफोलियो एक्सेस',
@@ -590,74 +552,58 @@ export const TRANSLATIONS = {
     },
     projectData: {
       categories: {
-        dataEngineering: 'डेटा इंजीनियरिंग',
-        reporting: 'रिपोर्टिंग',
-        operations: 'ऑपरेशंस'
+        finance: 'फाइनेंस',
+        pointOfSale: 'पॉइंट ऑफ सेल',
+        clientWork: 'क्लाइंट वर्क'
       },
-      bulkDataTransferSystem: {
-        title: 'बल्क डेटा ट्रांसफर सिस्टम',
+      financeModule: {
+        title: 'फाइनेंस मॉड्यूल',
         summary:
-          'table-valued parameters और stored procedures का उपयोग करके बड़े data volumes को कुशलतापूर्वक process करने वाला high-performance migration flow तैयार किया।',
+          'Revalsys Technologies में पूरा Finance module अकेले बनाया: application features और उनके पीछे का database व API काम।',
         overview:
-          'यह प्रोजेक्ट source systems से SQL Server में बड़े business datasets को तेज़ी, सटीकता और कम manual work के साथ स्थानांतरित करने पर केंद्रित था। मुख्य लक्ष्य slow row-by-row inserts से बचना और enterprise data operations के लिए reliable bulk upload process बनाना था।',
+          'Finance module, Revalsys Technologies के business applications में से एक है। मैंने इसे स्वतंत्र रूप से, end to end पूरा किया: Angular screens, ASP.NET Core Web APIs और उनके पीछे का database logic।',
         role:
-          'backend processing flow डिज़ाइन किया, SQL operations को optimize किया, और enterprise usage के लिए end-to-end bulk import execution को support किया।',
+          'इस module का एकमात्र developer; application features, REST APIs और stored procedures व queries की ज़िम्मेदारी।',
         outcome:
-          'इस समाधान ने तेज़ और अधिक स्थिर enterprise data migration प्रदान किया, manual effort घटाया और bulk uploads के लिए operational confidence बढ़ाया।',
+          'Finance website बनाने के लिए Revalsys Technologies में Best Employee के रूप में सम्मानित।',
         highlights: {
-          one: 'table-valued parameter आधारित bulk insert workflows लागू किए।',
-          two: 'पारंपरिक row-level inserts की तुलना में processing time कम किया।',
-          three: 'बड़े datasets commit करने से पहले validation checks जोड़े।',
-          four: 'दोहराए जाने वाले migration activities के लिए reliability बढ़ाई।'
-        },
-        challenges: {
-          one: 'performance घटाए बिना बड़े data volumes को handle करना।',
-          two: 'partial या invalid uploads के लिए transaction safety बनाए रखना।',
-          three: 'यह सुनिश्चित करना कि process अलग-अलग datasets के लिए reusable हो।'
+          one: 'पूरा module स्वतंत्र रूप से दिया: application features, database logic और APIs।',
+          two: '.NET Core और ASP.NET Core Web API के साथ C# में RESTful APIs बनाए।',
+          three: 'Angular screens विकसित किए और उन्हें backend APIs से जोड़ा।',
+          four: 'इसके पीछे के database objects, queries और stored procedures लिखे और optimize किए।'
         }
       },
-      financeReportGenerator: {
-        title: 'फाइनेंस रिपोर्ट जनरेटर',
+      revalPos: {
+        title: 'RevalPOS',
         summary:
-          'EPPlus के साथ Trial Balance और Profit & Loss के लिए automated Excel reports बनाकर manual reporting effort घटाया।',
+          'पॉइंट-ऑफ-सेल business application: backend APIs से integrate किए गए POS features और उन्हें support करने वाली database functionality।',
         overview:
-          'यह reporting system finance document generation को automate करने और manual spreadsheet preparation पर निर्भरता कम करने के लिए बनाया गया था। इसने consistent formatting और accurate calculations के साथ core business reports के लिए structured Excel outputs तैयार किए।',
+          'RevalPOS, Revalsys Technologies का एक पॉइंट-ऑफ-सेल business application है। मैं POS features विकसित करता हूँ, उन्हें backend APIs से integrate करता हूँ और उनके पीछे की database functionality बनाता हूँ।',
         role:
-          'reporting logic तैयार किया, EPPlus का उपयोग करके Excel outputs generated किए, और report content को business reporting requirements के अनुरूप रखा।',
+          'POS features पर full stack developer; Angular, ASP.NET Core Web API और database पर काम।',
         outcome:
-          'इस प्रोजेक्ट ने reporting efficiency बढ़ाई, repetitive manual work घटाया, और demand पर cleaner business-ready Excel documents उपलब्ध कराए।',
+          'screen से API होते हुए database तक पूरी तरह चलने वाले POS workflows।',
         highlights: {
-          one: 'Trial Balance और Profit & Loss reports को automatically generate किया।',
-          two: 'structured Excel formatting और reusable templates लागू किए।',
-          three: 'finance teams के लिए manual report preparation time कम किया।',
-          four: 'monthly reporting की consistency और repeatability में सुधार किया।'
-        },
-        challenges: {
-          one: 'proper grouping और totals के साथ बड़े financial datasets को handle करना।',
-          two: 'business users की अपेक्षाओं के अनुसार output format तैयार करना।',
-          three: 'report generation को तेज़ और dependable बनाए रखना।'
+          one: 'POS features विकसित किए और उन्हें backend APIs से integrate किया।',
+          two: 'ASP.NET Core Web API के साथ C# में RESTful APIs बनाए और maintain किए।',
+          three: 'ज़रूरी database functionality, queries और stored procedures बनाए।',
+          four: 'defects ठीक किए और मौजूदा features को बेहतर बनाया।'
         }
       },
-      farmerManagementSystem: {
-        title: 'फार्मर मैनेजमेंट सिस्टम',
+      clientApps: {
+        title: 'क्लाइंट एप्लिकेशन',
         summary:
-          'operational workflows को संभालने के लिए ASP.NET Web Forms के साथ dynamic data entry और record management screens विकसित किए।',
+          'VST, IIB, Fossile, Belstar और एक hotel website में development और लगातार maintenance।',
         overview:
-          'यह system farmer-related workflows के लिए operational data entry, tracking और record maintenance को support करता था। guided forms, stored records और efficient data updates के माध्यम से daily operations को आसान बनाना इसका लक्ष्य था।',
+          'Finance और RevalPOS के साथ, मैं Revalsys Technologies में client applications में योगदान देता हूँ: VST, IIB, Fossile, Belstar और एक hotel website।',
         role:
-          'data entry modules विकसित किए, backend storage integrate किया, और day-to-day business operations के लिए dynamic form behavior को support किया।',
+          'इन applications में नए काम और लगातार maintenance पर developer।',
         outcome:
-          'अंतिम system ने data entry को अधिक manageable बनाया, record visibility में सुधार किया, और business users के लिए smoother operational processes को support किया।',
+          'लगातार development और maintenance जिससे ये client applications चलते और बेहतर होते रहें।',
         highlights: {
-          one: 'structured operational data entry के लिए dynamic forms बनाए।',
-          two: 'record maintenance और update workflows को enabled किया।',
-          three: 'repetitive business data handling के लिए usability में सुधार किया।',
-          four: 'farmer records के organized storage और retrieval को support किया।'
-        },
-        challenges: {
-          one: 'frequent users के लिए forms को सरल बनाए रखना।',
-          two: 'workflow को बाधित किए बिना validation और record updates manage करना।',
-          three: 'changing operational requirements के लिए system को flexible रखना।'
+          one: 'VST, IIB, Fossile, Belstar applications और एक hotel website के development में योगदान दिया।',
+          two: 'defects ठीक किए और मौजूदा features को बेहतर बनाया।',
+          three: 'database और API बदलावों को team के साथ coordinate किया।'
         }
       }
     }

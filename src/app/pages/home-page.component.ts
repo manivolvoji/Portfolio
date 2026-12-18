@@ -6,7 +6,7 @@ import { ParticleHeroComponent } from '../components/particle-hero/particle-hero
 import { IdCardComponent } from '../components/id-card/id-card.component';
 import { RevealDirective } from '../directives/reveal.directive';
 import { SplitTextDirective } from '../directives/split-text.directive';
-import { CONTACT, FOCUS, STACK, STACK_GROUPS, StackGroup } from '../portfolio.content';
+import { ACHIEVEMENTS, CONTACT, EXPERIENCE, FOCUS, STACK, STACK_GROUPS, StackGroup } from '../portfolio.content';
 import { PROJECTS } from '../projects.data';
 
 @Component({
@@ -21,10 +21,12 @@ export class HomePageComponent implements AfterViewInit, OnDestroy {
   protected readonly stackGroups = STACK_GROUPS;
   protected readonly focus = FOCUS;
   protected readonly projects = PROJECTS;
+  protected readonly experience = EXPERIENCE;
+  protected readonly achievements = ACHIEVEMENTS;
 
   protected readonly stats = [
-    { value: 2.7, decimals: 1, suffix: '+', label: 'Years building enterprise applications' },
-    { value: PROJECTS.length, decimals: 0, suffix: '', label: 'Featured case studies' },
+    { value: 3.5, decimals: 1, suffix: '', label: 'Years at Revalsys Technologies' },
+    { value: PROJECTS.length, decimals: 0, suffix: '', label: 'Featured projects' },
     { value: STACK.length, decimals: 0, suffix: '', label: 'Tools in the daily stack' }
   ];
   protected readonly statValues = signal(this.stats.map(() => '0'));

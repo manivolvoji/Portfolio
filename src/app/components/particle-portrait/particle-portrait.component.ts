@@ -10,12 +10,14 @@ import {
   Vector2,
   WebGLRenderer
 } from 'three';
+import { buildPersonMask } from './person-mask';
 
 /**
  * A photo drawn as thousands of coloured particles.
  * As the element scrolls into view the particles fly in from a scattered neon cloud
  * and settle into the picture in its real colours. The pointer pushes them aside like a ripple.
- * The plain <img> underneath stays for screen readers, and shows if WebGL is unavailable.
+ * Once settled, the real <img> fades in on top so the photo stays sharp; around the cursor
+ * a soft hole in its backdrop (never the person, see person-mask.ts) reveals the particle ripple. The <img> also serves screen readers and shows if WebGL is unavailable.
  */
 @Component({
   selector: 'app-particle-portrait',
@@ -41,18 +43,46 @@ import {
         display: block;
       }
       .fallback {
+        z-index: 1;
         object-fit: cover;
         object-position: 50% 20%;
+        pointer-events: none;
         transition: opacity 0.6s;
       }
       .fallback.hidden {
         opacity: 0;
       }
+      /* once the particles have settled, the full-resolution photo fades in on top.
+         Its mask is the union of two layers: the person cut-out (--person, sized and placed
+         like the photo's object-fit) and a soft hole around the cursor. So the particle ripple
+         shows through only in the backdrop, behind the body. */
+      :host(.sharp) .fallback.hidden {
+        opacity: 1;
+        -webkit-mask-image: var(--person, linear-gradient(transparent, transparent)),
+          radial-gradient(
+            circle at var(--mx, 50%) var(--my, 50%),
+            transparent calc(var(--mr, 0px) * 0.55),
+            #000 var(--mr, 0px)
+          );
+        mask-image: var(--person, linear-gradient(transparent, transparent)),
+          radial-gradient(
+            circle at var(--mx, 50%) var(--my, 50%),
+            transparent calc(var(--mr, 0px) * 0.55),
+            #000 var(--mr, 0px)
+          );
+        -webkit-mask-size: cover, 100% 100%;
+        mask-size: cover, 100% 100%;
+        -webkit-mask-position: 50% 20%, 0 0;
+        mask-position: 50% 20%, 0 0;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        mask-composite: add;
+      }
     `
   ]
 })
 export class ParticlePortraitComponent implements AfterViewInit, OnDestroy {
-  readonly src = input('assets/profile.png');
+  readonly src = input('assets/profile.webp');
   readonly alt = input('');
 
   protected ready = false;
@@ -77,6 +107,10 @@ export class ParticlePortraitComponent implements AfterViewInit, OnDestroy {
   private planeW = 4;
   private planeH = 5;
   private readonly start = performance.now();
+  /** 0..1 size of the cursor hole in the sharp photo, and its centre in px */
+  private hole = 0;
+  private holeX = 0;
+  private holeY = 0;
 
   ngAfterViewInit(): void {
     this.reduce =
@@ -98,15 +132,24 @@ export class ParticlePortraitComponent implements AfterViewInit, OnDestroy {
 
     this.build(img);
     this.resize();
+    // cut the person out of the backdrop so the cursor ripple only appears behind the body;
+    // it takes ~100 ms, so run it after the first frames rather than blocking them
+    setTimeout(() => {
+      try {
+        const mask = buildPersonMask(img);
+        if (mask) (this.host.nativeElement as HTMLElement).style.setProperty('--person', `url("${mask}")`);
+      } catch {
+        // no cut-out: the ripple simply shows over the whole photo
+      }
+    }, 300);
     this.zone.run(() => (this.ready = true));
 
     this.resizeObs = new ResizeObserver(() => this.resize());
     this.resizeObs.observe(this.host.nativeElement);
     this.visObs = new IntersectionObserver(([e]) => (this.visible = e.isIntersecting), { rootMargin: '100px' });
     this.visObs.observe(this.host.nativeElement);
-    const el = this.host.nativeElement as HTMLElement;
-    el.addEventListener('pointermove', this.onPointer);
-    el.addEventListener('pointerleave', this.onLeave);
+    window.addEventListener('pointermove', this.onPointer, { passive: true });
+    document.documentElement.addEventListener('pointerleave', this.onLeave);
     window.addEventListener('scroll', this.onScroll, { passive: true });
     this.onScroll();
 
@@ -125,8 +168,7 @@ export class ParticlePortraitComponent implements AfterViewInit, OnDestroy {
   private build(img: HTMLImageElement): void {
     const el = this.host.nativeElement as HTMLElement;
     const boxAspect = Math.max(0.3, el.clientWidth / Math.max(1, el.clientHeight)) || 0.8;
-    const mobile = window.innerWidth < 700;
-    const cols = mobile ? 80 : 120;
+    const cols = this.gridCols();
     const rows = Math.round(cols / boxAspect);
 
     // draw the photo "object-fit: cover" into a cols × rows grid
@@ -263,6 +305,21 @@ export class ParticlePortraitComponent implements AfterViewInit, OnDestroy {
     u['uPointer'].value.copy(this.pointerSmooth);
     this.points.rotation.y = (1 - this.progress) * 0.6 + (this.pointer.x < 50 ? this.pointerSmooth.x * 0.03 : 0);
     this.renderer.render(this.scene, this.camera);
+    // show the sharp photo once settled, with a hole around the cursor for the ripple
+    const el = this.host.nativeElement as HTMLElement;
+    el.classList.toggle('sharp', this.progress > 0.985);
+    const hovering = this.pointer.x < 50;
+    this.hole += ((hovering ? 1 : 0) - this.hole) * 0.15;
+    if (hovering) {
+      // follow the ripple centre (pointerSmooth), converted from plane units to pixels
+      this.holeX = (this.pointerSmooth.x / this.planeW + 0.5) * el.clientWidth;
+      this.holeY = (0.5 - this.pointerSmooth.y / this.planeH) * el.clientHeight;
+    }
+    // the ripple pushes particles within ~1.1 plane units, about 22% of the frame height
+    const radius = this.hole < 0.01 ? 0 : this.hole * el.clientHeight * 0.22;
+    el.style.setProperty('--mx', `${this.holeX}px`);
+    el.style.setProperty('--my', `${this.holeY}px`);
+    el.style.setProperty('--mr', `${radius}px`);
   }
 
   /** 0 while the frame is below the fold, 1 once its middle reaches 60% of the viewport */
@@ -273,18 +330,35 @@ export class ParticlePortraitComponent implements AfterViewInit, OnDestroy {
     const endY = vh * 0.6 - r.height / 2;
     const t = (startY - r.top) / Math.max(1, startY - endY);
     this.progressTarget = this.reduce ? 1 : Math.min(1, Math.max(0, t));
+    this.updatePointer();
   };
 
+  private lastClient = { x: -1, y: -1 };
+
+  /** tracked on the window so scrolling the card away from a still cursor also ends the hover */
   private readonly onPointer = (e: PointerEvent) => {
     if (e.pointerType === 'touch') return;
-    const r = (this.host.nativeElement as HTMLElement).getBoundingClientRect();
-    const x = ((e.clientX - r.left) / r.width - 0.5) * this.planeW;
-    const y = -((e.clientY - r.top) / r.height - 0.5) * this.planeH;
-    if (this.pointerSmooth.x > 50) this.pointerSmooth.set(x, y);
-    this.pointer.set(x, y);
+    this.lastClient = { x: e.clientX, y: e.clientY };
+    this.updatePointer();
   };
 
-  private readonly onLeave = () => this.pointer.set(99, 99);
+  private updatePointer(): void {
+    const { x: cx, y: cy } = this.lastClient;
+    const r = (this.host.nativeElement as HTMLElement).getBoundingClientRect();
+    if (cx < r.left || cx > r.right || cy < r.top || cy > r.bottom) {
+      this.pointer.set(99, 99);
+      return;
+    }
+    const x = ((cx - r.left) / r.width - 0.5) * this.planeW;
+    const y = -((cy - r.top) / r.height - 0.5) * this.planeH;
+    if (this.pointerSmooth.x > 50) this.pointerSmooth.set(x, y);
+    this.pointer.set(x, y);
+  }
+
+  private readonly onLeave = () => {
+    this.lastClient = { x: -1, y: -1 };
+    this.pointer.set(99, 99);
+  };
 
   private resize(): void {
     if (!this.renderer || !this.points) return;
@@ -297,19 +371,23 @@ export class ParticlePortraitComponent implements AfterViewInit, OnDestroy {
     this.camera.position.z = this.planeH / 2 / Math.tan((this.camera.fov * Math.PI) / 360);
     this.camera.updateProjectionMatrix();
     // dot size = grid spacing in device pixels, a little larger so neighbours touch
-    const cols = window.innerWidth < 700 ? 80 : 120;
+    const cols = this.gridCols();
     const spacing = (w / cols) * this.renderer.getPixelRatio();
     this.points.material.uniforms['uSize'].value = (spacing * 1.75 * this.camera.position.z) / 10;
     if (this.reduce) this.render(0);
+  }
+
+  /** particle grid width: denser dots read closer to the photo while it prints in */
+  private gridCols(): number {
+    return window.innerWidth < 700 ? 100 : 160;
   }
 
   ngOnDestroy(): void {
     cancelAnimationFrame(this.raf);
     this.resizeObs?.disconnect();
     this.visObs?.disconnect();
-    const el = this.host.nativeElement as HTMLElement;
-    el.removeEventListener('pointermove', this.onPointer);
-    el.removeEventListener('pointerleave', this.onLeave);
+    window.removeEventListener('pointermove', this.onPointer);
+    document.documentElement.removeEventListener('pointerleave', this.onLeave);
     window.removeEventListener('scroll', this.onScroll);
     this.points?.geometry.dispose();
     this.points?.material.dispose();

@@ -11,7 +11,7 @@
         <div class="detail-meta">
           <div class="meta-cell"><span class="label">Category</span><strong>{{ p.categoryKey | translate }}</strong></div>
           <div class="meta-cell"><span class="label">Core stack</span><strong>{{ p.technologies.slice(0, 3).join(', ') }}</strong></div>
-          <div class="meta-cell"><span class="label">Scope</span><strong>{{ p.highlightKeys.length }} deliverables · {{ p.challengeKeys.length }} challenges</strong></div>
+          <div class="meta-cell"><span class="label">Scope</span><strong>{{ p.highlightKeys.length }} deliverables</strong></div>
         </div>
       </header>
 
@@ -31,14 +31,6 @@
             <ul class="tick-list">
               @for (h of p.highlightKeys; track h) {
                 <li>{{ h | translate }}</li>
-              }
-            </ul>
-          </div>
-          <div class="detail-block">
-            <span class="label">{{ 'projects.challengeTitle' | translate }}</span>
-            <ul class="tick-list">
-              @for (c of p.challengeKeys; track c) {
-                <li>{{ c | translate }}</li>
               }
             </ul>
           </div>
