@@ -148,7 +148,8 @@ export const TRANSLATIONS = {
       categories: {
         finance: 'Finance',
         pointOfSale: 'Point of Sale',
-        clientWork: 'Client Work'
+        clientWork: 'Client Work',
+        education: 'Education'
       },
       financeModule: {
         title: 'Finance Module',
@@ -198,6 +199,23 @@ export const TRANSLATIONS = {
           one: 'Contributed to development of the VST, IIB, Fossile and Belstar applications and a hotel website.',
           two: 'Fixed defects and improved existing features.',
           three: 'Coordinated database and API changes with the team.'
+        }
+      },
+      tuitions: {
+        title: 'BrightPath Tuition Centre',
+        summary:
+          'A management system for a Nursery to Class 10 tuition centre, with separate portals for admins, teachers and students.',
+        overview:
+          'BrightPath is my own full stack application for running a tuition centre. Admins manage classes, teachers, fees, exams and admissions; teachers handle attendance, homework and marks; students see their timetable, results, fees and online classes.',
+        role:
+          'Sole developer: designed and built the Angular portals, the layered ASP.NET Core API and the MySQL stored procedures.',
+        outcome:
+          'Working admin, teacher and student portals that cover the daily operations of a tuition centre.',
+        highlights: {
+          one: 'Layered backend (Controller → BAL → DAL) calling MySQL stored procedures through ADO.NET.',
+          two: 'JWT sign-in with refresh tokens, role-based access, rate limiting and audit logging.',
+          three: 'Student and teacher attendance, homework submissions, exams, fees and CSV reports.',
+          four: 'Scheduling of live online classes with clash checks, notifications and join tracking.'
         }
       }
     }
@@ -351,7 +369,8 @@ export const TRANSLATIONS = {
       categories: {
         finance: 'ఫైనాన్స్',
         pointOfSale: 'పాయింట్ ఆఫ్ సేల్',
-        clientWork: 'క్లయింట్ వర్క్'
+        clientWork: 'క్లయింట్ వర్క్',
+        education: 'ఎడ్యుకేషన్'
       },
       financeModule: {
         title: 'ఫైనాన్స్ మాడ్యూల్',
@@ -401,6 +420,23 @@ export const TRANSLATIONS = {
           one: 'VST, IIB, Fossile, Belstar applications మరియు ఒక hotel website development కు సహకరించాను.',
           two: 'defects సరిచేసి ఉన్న features ను మెరుగుపరిచాను.',
           three: 'database మరియు API మార్పులను team తో సమన్వయం చేశాను.'
+        }
+      },
+      tuitions: {
+        title: 'BrightPath Tuition Centre',
+        summary:
+          'Nursery నుండి Class 10 వరకు tuition centre కోసం management system; admins, teachers మరియు students కు వేర్వేరు portals.',
+        overview:
+          'BrightPath అనేది tuition centre నడపడానికి నేను నిర్మించిన full stack application. Admins classes, teachers, fees, exams మరియు admissions నిర్వహిస్తారు; teachers attendance, homework మరియు marks చూసుకుంటారు; students తమ timetable, results, fees మరియు online classes చూస్తారు.',
+        role:
+          'ఏకైక developer: Angular portals, layered ASP.NET Core API మరియు MySQL stored procedures రూపొందించి నిర్మించాను.',
+        outcome:
+          'tuition centre రోజువారీ పనులను కవర్ చేసే admin, teacher మరియు student portals.',
+        highlights: {
+          one: 'ADO.NET ద్వారా MySQL stored procedures ను పిలిచే layered backend (Controller → BAL → DAL).',
+          two: 'refresh tokens తో JWT sign-in, role-based access, rate limiting మరియు audit logging.',
+          three: 'Student మరియు teacher attendance, homework submissions, exams, fees మరియు CSV reports.',
+          four: 'clash checks, notifications మరియు join tracking తో live online classes scheduling.'
         }
       }
     }
@@ -554,7 +590,8 @@ export const TRANSLATIONS = {
       categories: {
         finance: 'फाइनेंस',
         pointOfSale: 'पॉइंट ऑफ सेल',
-        clientWork: 'क्लाइंट वर्क'
+        clientWork: 'क्लाइंट वर्क',
+        education: 'एजुकेशन'
       },
       financeModule: {
         title: 'फाइनेंस मॉड्यूल',
@@ -604,6 +641,23 @@ export const TRANSLATIONS = {
           one: 'VST, IIB, Fossile, Belstar applications और एक hotel website के development में योगदान दिया।',
           two: 'defects ठीक किए और मौजूदा features को बेहतर बनाया।',
           three: 'database और API बदलावों को team के साथ coordinate किया।'
+        }
+      },
+      tuitions: {
+        title: 'BrightPath Tuition Centre',
+        summary:
+          'Nursery से Class 10 तक के tuition centre के लिए management system, जिसमें admins, teachers और students के लिए अलग portals हैं।',
+        overview:
+          'BrightPath, tuition centre चलाने के लिए मेरा अपना full stack application है। Admins classes, teachers, fees, exams और admissions संभालते हैं; teachers attendance, homework और marks देखते हैं; students अपना timetable, results, fees और online classes देखते हैं।',
+        role:
+          'एकमात्र developer: Angular portals, layered ASP.NET Core API और MySQL stored procedures डिज़ाइन करके बनाए।',
+        outcome:
+          'tuition centre के रोज़ के काम को कवर करने वाले admin, teacher और student portals।',
+        highlights: {
+          one: 'ADO.NET के ज़रिए MySQL stored procedures को call करने वाला layered backend (Controller → BAL → DAL)।',
+          two: 'refresh tokens के साथ JWT sign-in, role-based access, rate limiting और audit logging।',
+          three: 'Student और teacher attendance, homework submissions, exams, fees और CSV reports।',
+          four: 'clash checks, notifications और join tracking के साथ live online classes की scheduling।'
         }
       }
     }

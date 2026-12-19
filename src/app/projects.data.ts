@@ -57,5 +57,21 @@ export const PROJECTS: ProjectDetail[] = [
       'projectData.clientApps.highlights.three'
     ],
     outcomeKey: 'projectData.clientApps.outcome'
+  },
+  {
+    slug: 'tuition-centre',
+    categoryKey: 'projectData.categories.education',
+    titleKey: 'projectData.tuitions.title',
+    summaryKey: 'projectData.tuitions.summary',
+    overviewKey: 'projectData.tuitions.overview',
+    roleKey: 'projectData.tuitions.role',
+    technologies: ['C#', 'ASP.NET Core 8 Web API', 'Angular', 'MySQL', 'Stored Procedures', 'JWT'],
+    highlightKeys: [
+      'projectData.tuitions.highlights.one',
+      'projectData.tuitions.highlights.two',
+      'projectData.tuitions.highlights.three',
+      'projectData.tuitions.highlights.four'
+    ],
+    outcomeKey: 'projectData.tuitions.outcome'
   }
 ];
