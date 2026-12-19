@@ -517,6 +517,20 @@
   color: var(--muted);
 }
 
+/* spam trap: hidden from people, filled in by bots */
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.form-foot .pill:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
 /* ================================ RESPONSIVE ================================ */
 @media (max-width: 1000px) {
 

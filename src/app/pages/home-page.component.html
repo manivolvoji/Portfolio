@@ -237,13 +237,18 @@
         <span class="label">Message</span>
         <textarea name="message" rows="4" [(ngModel)]="form.message" placeholder="Tell me a little about it"></textarea>
       </label>
+      <input class="hp-field" name="company" [(ngModel)]="form.company" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="form-foot">
-        <button type="submit" class="pill solid">Send message</button>
-        <p class="form-note">
+        <button type="submit" class="pill solid" [disabled]="formStatus() === 'sending'">
+          {{ formStatus() === 'sending' ? 'Sending…' : 'Send message' }}
+        </button>
+        <p class="form-note" aria-live="polite">
           @if (formError()) {
             <span class="accent">{{ formError() }}</span>
+          } @else if (formStatus() === 'sent') {
+            Thanks, your message is on its way. I'll reply by email.
           } @else {
-            Opens your email app, ready to send.
+            I'll reply to the email you give.
           }
         </p>
       </div>

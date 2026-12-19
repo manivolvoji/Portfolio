@@ -60,8 +60,9 @@ export class HomePageComponent implements AfterViewInit, OnDestroy {
   protected readonly phase = signal(0);
 
   protected readonly reasons = ['Full-time role', 'Freelance project', 'Just saying hi'];
-  protected form = { name: '', email: '', reason: 'Full-time role', message: '' };
+  protected form = { name: '', email: '', reason: 'Full-time role', message: '', company: '' };
   protected readonly formError = signal('');
+  protected readonly formStatus = signal<'idle' | 'sending' | 'sent'>('idle');
 
   private readonly statsEl = viewChildren<ElementRef<HTMLElement>>('statsRow');
   private clockTimer = 0;
@@ -92,16 +93,33 @@ export class HomePageComponent implements AfterViewInit, OnDestroy {
     return String(n).padStart(2, '0');
   }
 
-  protected send(): void {
-    const { name, email, reason, message } = this.form;
+  protected async send(): Promise<void> {
+    if (this.formStatus() === 'sending') return;
+    const { name, email, reason, message, company } = this.form;
     if (!name.trim() || !email.trim() || !message.trim()) {
       this.formError.set('Please add your name, email and a short message.');
       return;
     }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      this.formError.set('Please check your email address.');
+      return;
+    }
     this.formError.set('');
-    const subject = `${reason} — from ${name.trim()}`;
-    const body = `${message.trim()}\n\n— ${name.trim()}\n${email.trim()}`;
-    window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    this.formStatus.set('sending');
+    try {
+      // Vercel function in /api/contact forwards the message to Telegram
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: name.trim(), email: email.trim(), reason, message: message.trim(), company })
+      });
+      if (!res.ok) throw new Error(`Contact API responded ${res.status}`);
+      this.formStatus.set('sent');
+      this.form = { name: '', email: '', reason: this.reasons[0], message: '', company: '' };
+    } catch {
+      this.formStatus.set('idle');
+      this.formError.set(`Couldn't send right now. Please email me at ${CONTACT.email}.`);
+    }
   }
 
   private tickClock(): void {
